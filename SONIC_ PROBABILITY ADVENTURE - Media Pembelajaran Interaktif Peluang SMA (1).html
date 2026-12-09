@@ -1,0 +1,3377 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SONIC: PROBABILITY ADVENTURE | Media Pembelajaran Peluang SMA</title>
+  <!-- Google Fonts: Fredoka (Nuansa Game), Plus Jakarta Sans (Teks Jelas), JetBrains Mono (Rumus & Skor) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       1. VARIABEL & KONFIGURASI TEMA SONIC THE HEDGEHOG
+       ========================================================================== */
+    :root {
+      --sonic-blue: #0055FF;
+      --sonic-dark-blue: #002B80;
+      --sonic-light-blue: #388BFF;
+      --sonic-sky: #4FC3F7;
+      --sonic-sky-top: #0277BD;
+      --gold-ring: #FFD700;
+      --gold-dark: #D97706;
+      --sonic-red: #E60012;
+      --sonic-red-dark: #99000C;
+      --green-hill: #2E8B57;
+      --green-bright: #4CAF50;
+      --earth-brown: #8B4513;
+      --earth-orange: #D2691E;
+      --pure-white: #FFFFFF;
+      --slate-bg: #F0F6FF;
+      --text-dark: #0F172A;
+      --text-muted: #475569;
+      --card-shadow: 0 10px 25px -5px rgba(0, 43, 128, 0.18), 0 8px 10px -6px rgba(0, 43, 128, 0.1);
+      --arcade-border: 3px solid #002B80;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--text-dark);
+      background: linear-gradient(180deg, #0288D1 0%, #4FC3F7 35%, #B3E5FC 70%, #E0F7FA 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+      padding-bottom: 70px;
+    }
+
+    /* Motif Latar Green Hill Zone Checkerboard di Bagian Bawah */
+    .green-hill-ground {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 44px;
+      z-index: 5;
+      pointer-events: none;
+      border-top: 6px solid #2E7D32;
+      box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.2);
+      background-color: #8D4004;
+      background-image:
+        linear-gradient(45deg, #D97724 25%, transparent 25%),
+        linear-gradient(-45deg, #D97724 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #D97724 75%),
+        linear-gradient(-45deg, transparent 75%, #D97724 75%);
+      background-size: 28px 28px;
+      background-position: 0 0, 0 14px, 14px -14px, -14px 0;
+    }
+
+    .green-hill-ground::before {
+      content: "";
+      position: absolute;
+      top: -12px;
+      left: 0;
+      width: 100%;
+      height: 10px;
+      background: repeating-linear-gradient(
+        90deg,
+        #4CAF50 0px,
+        #4CAF50 20px,
+        #388E3C 20px,
+        #388E3C 40px
+      );
+      border-top: 2px solid #1B5E20;
+    }
+
+    /* Awan Dekoratif Melayang */
+    .bg-clouds {
+      position: fixed;
+      top: 75px;
+      left: 0;
+      width: 100%;
+      height: 180px;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .cloud {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.75);
+      border-radius: 50px;
+      animation: floatCloud linear infinite;
+    }
+
+    .cloud::before, .cloud::after {
+      content: '';
+      position: absolute;
+      background: rgba(255, 255, 255, 0.85);
+      border-radius: 50%;
+    }
+
+    .cloud-1 { width: 130px; height: 42px; top: 15px; animation-duration: 38s; }
+    .cloud-1::before { width: 55px; height: 55px; top: -26px; left: 20px; }
+    .cloud-1::after { width: 42px; height: 42px; top: -18px; left: 65px; }
+
+    .cloud-2 { width: 100px; height: 34px; top: 80px; animation-duration: 52s; animation-delay: -18s; }
+    .cloud-2::before { width: 45px; height: 45px; top: -20px; left: 15px; }
+    .cloud-2::after { width: 35px; height: 35px; top: -14px; left: 50px; }
+
+    @keyframes floatCloud {
+      from { transform: translateX(-180px); }
+      to { transform: translateX(110vw); }
+    }
+
+    /* Tipografi Game */
+    h1, h2, h3, .font-game {
+      font-family: 'Fredoka', cursive, sans-serif;
+      letter-spacing: 0.3px;
+    }
+
+    .font-mono-math {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* ==========================================================================
+       2. FORMAT MATEMATIKA RAPI (PECAHAN & SIMBOL)
+       ========================================================================== */
+    .math-box {
+      background: linear-gradient(135deg, #EFF6FF 0%, #DBEAFE 100%);
+      border: 2.5px solid var(--sonic-blue);
+      border-left: 8px solid var(--sonic-blue);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      margin: 14px 0;
+      box-shadow: 0 4px 12px rgba(0, 85, 255, 0.1);
+    }
+
+    .formula-display {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--sonic-dark-blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 10px;
+      background: #FFFFFF;
+      border-radius: 10px;
+      border: 1.5px dashed #93C5FD;
+      margin-bottom: 10px;
+    }
+
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 4px;
+      line-height: 1.15;
+    }
+
+    .frac > span:first-child {
+      border-bottom: 2px solid currentColor;
+      padding: 0 5px 2px 5px;
+    }
+
+    .frac > span:last-child {
+      padding: 2px 5px 0 5px;
+    }
+
+    /* ==========================================================================
+       3. TOP HUD DASHBOARD (STATUS GAME)
+       ========================================================================== */
+    .hud-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: linear-gradient(90deg, #001F66 0%, #0044CC 50%, #002B80 100%);
+      color: #FFFFFF;
+      border-bottom: 4px solid var(--gold-ring);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+      padding: 10px 16px;
+    }
+
+    .hud-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .hud-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .hud-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--gold-ring);
+      text-shadow: 2px 2px 0px #000000;
+      line-height: 1.1;
+    }
+
+    .hud-subtitle {
+      font-size: 0.72rem;
+      color: #BAE6FD;
+      font-weight: 600;
+    }
+
+    .hud-stats {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .hud-pill {
+      background: rgba(0, 18, 66, 0.75);
+      border: 2px solid rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+      padding: 5px 12px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .hud-ring-pill {
+      border-color: var(--gold-ring);
+      background: linear-gradient(135deg, rgba(120, 53, 15, 0.85), rgba(180, 83, 9, 0.85));
+      color: var(--gold-ring);
+      box-shadow: 0 0 12px rgba(255, 215, 0, 0.35);
+    }
+
+    .ring-spin {
+      display: inline-block;
+      animation: spinRing 2.4s linear infinite;
+    }
+
+    @keyframes spinRing {
+      0% { transform: rotateY(0deg); }
+      50% { transform: rotateY(180deg); }
+      100% { transform: rotateY(360deg); }
+    }
+
+    .ring-bounce {
+      animation: bounceRing 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes bounceRing {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.45) translateY(-6px); }
+      100% { transform: scale(1); }
+    }
+
+    .hud-progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(0, 18, 66, 0.75);
+      border: 2px solid #38BDF8;
+      border-radius: 999px;
+      padding: 4px 12px;
+    }
+
+    .hud-progress-bar {
+      width: 90px;
+      height: 10px;
+      background: #0F172A;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .hud-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #22C55E, #FFD700);
+      transition: width 0.5s ease;
+    }
+
+    .hud-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-hud {
+      background: #1E3A8A;
+      color: #FFFFFF;
+      border: 2px solid #60A5FA;
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .btn-hud:hover {
+      background: var(--sonic-blue);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    .btn-hud.active-music {
+      background: #15803D;
+      border-color: #86EFAC;
+    }
+
+    .btn-hud.danger {
+      background: #991B1B;
+      border-color: #FCA5A5;
+    }
+
+    .btn-hud.danger:hover {
+      background: var(--sonic-red);
+    }
+
+    /* ==========================================================================
+       4. NAVIGASI MENU UTAMA (9 MENU ARCADE)
+       ========================================================================== */
+    .nav-wrapper {
+      max-width: 1280px;
+      margin: 14px auto 0 auto;
+      padding: 0 14px;
+      position: relative;
+      z-index: 20;
+    }
+
+    .nav-bar {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border: 3px solid var(--sonic-dark-blue);
+      border-radius: var(--radius-lg);
+      padding: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: var(--card-shadow);
+    }
+
+    .nav-btn {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 8px 13px;
+      border-radius: 12px;
+      border: 2px solid transparent;
+      background: #EFF6FF;
+      color: var(--sonic-dark-blue);
+      cursor: pointer;
+      transition: all 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-btn:hover {
+      background: #DBEAFE;
+      border-color: var(--sonic-blue);
+      transform: translateY(-2px) scale(1.03);
+    }
+
+    .nav-btn.active {
+      background: linear-gradient(135deg, var(--sonic-blue) 0%, var(--sonic-dark-blue) 100%);
+      color: #FFFFFF;
+      border-color: var(--gold-ring);
+      box-shadow: 0 4px 12px rgba(0, 85, 255, 0.35);
+      transform: translateY(-2px);
+    }
+
+    /* ==========================================================================
+       5. ANIMASI TRANSISI SONIC BERLARI MELINTASI LAYAR
+       ========================================================================== */
+    .sonic-transition-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+      display: none;
+      align-items: center;
+      overflow: hidden;
+      background: rgba(0, 43, 128, 0.12);
+    }
+
+    .sonic-transition-overlay.running {
+      display: flex;
+    }
+
+    .sonic-runner {
+      position: absolute;
+      left: -180px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      animation: sonicDash 0.65s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
+    }
+
+    .speed-lines {
+      width: 140px;
+      height: 12px;
+      background: linear-gradient(90deg, transparent, #38BDF8, #FFD700);
+      border-radius: 999px;
+      box-shadow: 0 20px 0 -3px rgba(56, 189, 248, 0.7), 0 -20px 0 -3px rgba(255, 215, 0, 0.7);
+    }
+
+    @keyframes sonicDash {
+      0% { transform: translateX(0) scale(0.95); }
+      50% { transform: translateX(55vw) scale(1.08); }
+      100% { transform: translateX(calc(100vw + 250px)) scale(0.95); }
+    }
+
+    /* Floating Ring Popup Animasi */
+    .floating-ring-toast {
+      position: fixed;
+      top: 85px;
+      right: 25px;
+      z-index: 9500;
+      background: linear-gradient(135deg, #F59E0B, #D97706);
+      color: #FFFFFF;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.15rem;
+      padding: 12px 20px;
+      border-radius: 999px;
+      border: 3px solid #FFFBEB;
+      box-shadow: 0 10px 25px rgba(217, 119, 6, 0.5);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      animation: toastPop 2.4s ease forwards;
+      pointer-events: none;
+    }
+
+    @keyframes toastPop {
+      0% { opacity: 0; transform: translateY(20px) scale(0.8); }
+      15% { opacity: 1; transform: translateY(0) scale(1.05); }
+      80% { opacity: 1; transform: translateY(-8px) scale(1); }
+      100% { opacity: 0; transform: translateY(-25px) scale(0.9); }
+    }
+
+    /* ==========================================================================
+       6. KONTAINER UTAMA & KARTU HALAMAN
+       ========================================================================== */
+    .main-container {
+      max-width: 1180px;
+      margin: 18px auto 30px auto;
+      padding: 0 14px;
+      position: relative;
+      z-index: 15;
+    }
+
+    .page-section {
+      display: none;
+      animation: pageFadeIn 0.35s ease;
+    }
+
+    .page-section.active {
+      display: block;
+    }
+
+    @keyframes pageFadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .game-card {
+      background: rgba(255, 255, 255, 0.97);
+      border: 3px solid var(--sonic-dark-blue);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--card-shadow);
+      margin-bottom: 20px;
+      position: relative;
+    }
+
+    .section-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--gold-ring);
+      color: var(--sonic-dark-blue);
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 5px 14px;
+      border-radius: 999px;
+      border: 2px solid var(--sonic-dark-blue);
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+
+    .section-title {
+      font-size: 1.85rem;
+      color: var(--sonic-dark-blue);
+      margin-bottom: 8px;
+      line-height: 1.2;
+    }
+
+    .section-lead {
+      color: var(--text-muted);
+      font-size: 1rem;
+      line-height: 1.6;
+      margin-bottom: 18px;
+    }
+
+    /* Tombol Arcade Utama */
+    .btn-arcade {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      padding: 12px 22px;
+      border-radius: 14px;
+      border: 3px solid #001F66;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+      box-shadow: 0 5px 0 #001F66;
+      text-decoration: none;
+    }
+
+    .btn-arcade:hover:not(:disabled) {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 0 #001F66;
+    }
+
+    .btn-arcade:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 #001F66;
+    }
+
+    .btn-arcade:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(180deg, #2563EB 0%, #0044CC 100%);
+      color: #FFFFFF;
+    }
+
+    .btn-gold {
+      background: linear-gradient(180deg, #FDE047 0%, #F59E0B 100%);
+      color: #001F66;
+    }
+
+    .btn-green {
+      background: linear-gradient(180deg, #4ADE80 0%, #16A34A 100%);
+      color: #FFFFFF;
+      border-color: #14532D;
+      box-shadow: 0 5px 0 #14532D;
+    }
+
+    .btn-green:hover:not(:disabled) {
+      box-shadow: 0 8px 0 #14532D;
+    }
+
+    .btn-red {
+      background: linear-gradient(180deg, #F87171 0%, #DC2626 100%);
+      color: #FFFFFF;
+      border-color: #7F1D1D;
+      box-shadow: 0 5px 0 #7F1D1D;
+    }
+
+    .btn-secondary {
+      background: #F1F5F9;
+      color: var(--sonic-dark-blue);
+    }
+
+    /* ==========================================================================
+       7. HALAMAN HOME & KARAKTER GRID
+       ========================================================================== */
+    .hero-banner {
+      background: linear-gradient(135deg, #0033AA 0%, #0066FF 55%, #0284C7 100%);
+      color: #FFFFFF;
+      border: 4px solid var(--gold-ring);
+      border-radius: 24px;
+      padding: 28px;
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 24px;
+      align-items: center;
+      box-shadow: 0 15px 35px rgba(0, 43, 128, 0.3);
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+
+    .hero-banner::after {
+      content: "";
+      position: absolute;
+      right: -40px;
+      bottom: -40px;
+      width: 240px;
+      height: 240px;
+      border: 24px solid rgba(255, 215, 0, 0.18);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .hero-title {
+      font-size: 2.45rem;
+      color: var(--gold-ring);
+      text-shadow: 3px 3px 0 #001A57;
+      margin-bottom: 10px;
+      line-height: 1.12;
+    }
+
+    .hero-desc {
+      font-size: 1.05rem;
+      color: #E0F2FE;
+      line-height: 1.6;
+      margin-bottom: 18px;
+    }
+
+    .player-input-box {
+      background: rgba(0, 20, 70, 0.65);
+      border: 2px solid #60A5FA;
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .player-input-box label {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: #FDE047;
+      width: 100%;
+    }
+
+    .player-input {
+      flex: 1;
+      min-width: 200px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 2px solid var(--gold-ring);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--text-dark);
+      outline: none;
+    }
+
+    .hero-character-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .sonic-float {
+      animation: sonicIdle 2.2s ease-in-out infinite;
+    }
+
+    @keyframes sonicIdle {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .characters-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-top: 14px;
+    }
+
+    .char-card {
+      background: #F8FAFC;
+      border: 2.5px solid #CBD5E1;
+      border-radius: 16px;
+      padding: 16px;
+      text-align: center;
+      transition: all 0.25s ease;
+    }
+
+    .char-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--sonic-blue);
+      box-shadow: 0 10px 20px rgba(0, 85, 255, 0.14);
+    }
+
+    .char-role {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin: 6px 0;
+    }
+
+    /* ==========================================================================
+       8. ZONA MATERI PEMBELAJARAN
+       ========================================================================== */
+    .zones-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 18px;
+      margin-top: 16px;
+    }
+
+    .zone-card {
+      border-radius: 18px;
+      padding: 20px;
+      color: #FFFFFF;
+      border: 3px solid #001F66;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+      cursor: pointer;
+      transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .zone-card:hover {
+      transform: translateY(-6px) scale(1.02);
+    }
+
+    .zone-1-bg { background: linear-gradient(135deg, #15803D 0%, #22C55E 100%); }
+    .zone-2-bg { background: linear-gradient(135deg, #1D4ED8 0%, #06B6D4 100%); }
+    .zone-3-bg { background: linear-gradient(135deg, #6D28D9 0%, #EC4899 100%); }
+    .zone-4-bg { background: linear-gradient(135deg, #B45309 0%, #D97706 100%); }
+
+    .zone-status-badge {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: rgba(0, 0, 0, 0.45);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .zone-detail-header {
+      border-radius: 16px;
+      padding: 20px;
+      color: #FFFFFF;
+      margin-bottom: 20px;
+      border: 3px solid #001F66;
+    }
+
+    .materi-block {
+      background: #F8FAFC;
+      border: 2px solid #E2E8F0;
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    .materi-block h3 {
+      color: var(--sonic-dark-blue);
+      margin-bottom: 10px;
+      font-size: 1.22rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .materi-block p, .materi-block li {
+      line-height: 1.65;
+      color: #1E293B;
+      font-size: 0.96rem;
+    }
+
+    .materi-block ul {
+      padding-left: 20px;
+      margin-top: 8px;
+    }
+
+    .materi-block li {
+      margin-bottom: 6px;
+    }
+
+    .comparison-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 0.92rem;
+      background: #FFFFFF;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 2px solid var(--sonic-dark-blue);
+    }
+
+    .comparison-table th {
+      background: var(--sonic-dark-blue);
+      color: #FFFFFF;
+      padding: 12px;
+      text-align: left;
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    .comparison-table td {
+      padding: 11px 12px;
+      border-bottom: 1px solid #CBD5E1;
+      vertical-align: top;
+    }
+
+    .comparison-table tr:nth-child(even) td {
+      background: #F1F5F9;
+    }
+
+    .zone-nav-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 2px dashed #CBD5E1;
+    }
+
+    /* ==========================================================================
+       9. CONTOH SOAL (ACCORDION / STEP BY STEP)
+       ========================================================================== */
+    .example-card {
+      background: #FFFFFF;
+      border: 2.5px solid #93C5FD;
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    .example-tag {
+      display: inline-block;
+      background: #DBEAFE;
+      color: var(--sonic-dark-blue);
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .solution-panel {
+      margin-top: 14px;
+      background: #F0FDF4;
+      border: 2px solid #86EFAC;
+      border-radius: 12px;
+      padding: 16px;
+      display: none;
+    }
+
+    .solution-panel.open {
+      display: block;
+      animation: pageFadeIn 0.3s ease;
+    }
+
+    .step-row {
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed #BBF7D0;
+    }
+
+    .step-row:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .step-label {
+      font-weight: 800;
+      color: #166534;
+      display: inline-block;
+      margin-bottom: 3px;
+    }
+
+    /* ==========================================================================
+       10. LATIHAN PILIHAN GANDA (QUIZ)
+       ========================================================================== */
+    .quiz-top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: #EFF6FF;
+      padding: 14px 18px;
+      border-radius: 14px;
+      border: 2px solid #BFDBFE;
+      margin-bottom: 18px;
+    }
+
+    .quiz-dots {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .quiz-dot {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 2px solid #CBD5E1;
+      background: #FFFFFF;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+
+    .quiz-dot.current {
+      border-color: var(--sonic-blue);
+      background: var(--sonic-blue);
+      color: #FFFFFF;
+      transform: scale(1.1);
+    }
+
+    .quiz-dot.answered-correct {
+      background: #22C55E;
+      border-color: #15803D;
+      color: #FFFFFF;
+    }
+
+    .quiz-dot.answered-wrong {
+      background: #EF4444;
+      border-color: #991B1B;
+      color: #FFFFFF;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background: #F8FAFC;
+      border: 2.5px solid #CBD5E1;
+      border-radius: 14px;
+      padding: 13px 16px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: all 0.18s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--sonic-blue);
+      background: #EFF6FF;
+      transform: translateX(4px);
+    }
+
+    .option-btn.selected {
+      border-color: var(--sonic-blue);
+      background: #DBEAFE;
+      box-shadow: 0 0 0 3px rgba(0, 85, 255, 0.15);
+    }
+
+    .option-btn.correct {
+      border-color: #16A34A;
+      background: #DCFCE7;
+      color: #14532D;
+    }
+
+    .option-btn.wrong {
+      border-color: #DC2626;
+      background: #FEE2E2;
+      color: #7F1D1D;
+    }
+
+    .option-letter {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: var(--sonic-dark-blue);
+      color: #FFFFFF;
+      font-family: 'Fredoka', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .feedback-box {
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 14px;
+      border: 2.5px solid;
+      display: none;
+    }
+
+    .feedback-box.show {
+      display: block;
+      animation: pageFadeIn 0.3s ease;
+    }
+
+    .feedback-box.is-correct {
+      background: #F0FDF4;
+      border-color: #22C55E;
+      color: #14532D;
+    }
+
+    .feedback-box.is-wrong {
+      background: #FEF2F2;
+      border-color: #EF4444;
+      color: #7F1D1D;
+    }
+
+    /* ==========================================================================
+       11. BOSS BATTLE (ESSAY VS DR. EGGMAN)
+       ========================================================================== */
+    .boss-arena {
+      background: linear-gradient(135deg, #1E1B4B 0%, #4C0519 60%, #7F1D1D 100%);
+      color: #FFFFFF;
+      border: 4px solid var(--gold-ring);
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 20px;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .boss-hp-container {
+      width: 100%;
+    }
+
+    .boss-hp-bar {
+      width: 100%;
+      height: 22px;
+      background: #0F172A;
+      border-radius: 999px;
+      border: 2px solid #FCA5A5;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+
+    .boss-hp-fill {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, #EF4444, #F59E0B);
+      transition: width 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .essay-card {
+      background: #FFFFFF;
+      border: 2.5px solid #FCA5A5;
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+
+    .essay-textarea {
+      width: 100%;
+      min-height: 115px;
+      margin-top: 10px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 2px solid #94A3B8;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      resize: vertical;
+      outline: none;
+    }
+
+    .essay-textarea:focus {
+      border-color: var(--sonic-blue);
+      box-shadow: 0 0 0 3px rgba(0, 85, 255, 0.15);
+    }
+
+    .essay-result-box {
+      margin-top: 14px;
+      background: #FFFBEB;
+      border: 2px solid #F59E0B;
+      border-radius: 12px;
+      padding: 15px;
+      display: none;
+    }
+
+    .essay-result-box.show {
+      display: block;
+    }
+
+    /* ==========================================================================
+       12. REFLEKSI & HASIL PEMBELAJARAN (RAPOR)
+       ========================================================================== */
+    .refleksi-item {
+      background: #F8FAFC;
+      border: 2px solid #CBD5E1;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .eval-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .eval-pill {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 2px solid #94A3B8;
+      background: #FFFFFF;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .eval-pill.active-paham { background: #22C55E; color: #FFFFFF; border-color: #15803D; }
+    .eval-pill.active-cukup { background: #F59E0B; color: #FFFFFF; border-color: #B45309; }
+    .eval-pill.active-kurang { background: #EF4444; color: #FFFFFF; border-color: #991B1B; }
+
+    .report-card {
+      background: linear-gradient(180deg, #FFFFFF 0%, #EFF6FF 100%);
+      border: 5px solid var(--gold-ring);
+      outline: 4px solid var(--sonic-dark-blue);
+      border-radius: 22px;
+      padding: 28px;
+      box-shadow: 0 20px 40px rgba(0, 43, 128, 0.22);
+    }
+
+    .score-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 14px;
+      margin: 20px 0;
+    }
+
+    .score-stat-box {
+      background: #FFFFFF;
+      border: 2.5px solid #BFDBFE;
+      border-radius: 16px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .score-stat-val {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.9rem;
+      color: var(--sonic-blue);
+      font-weight: 700;
+    }
+
+    .final-score-banner {
+      background: linear-gradient(135deg, #0033AA 0%, #0055FF 100%);
+      color: #FFFFFF;
+      border-radius: 18px;
+      padding: 22px;
+      text-align: center;
+      border: 3px solid var(--gold-ring);
+      margin: 18px 0;
+    }
+
+    .achievement-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .badge-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.86rem;
+      border: 2px solid;
+    }
+
+    .badge-item.unlocked {
+      background: #FEF3C7;
+      border-color: #F59E0B;
+      color: #92400E;
+    }
+
+    .badge-item.locked {
+      background: #F1F5F9;
+      border-color: #CBD5E1;
+      color: #94A3B8;
+    }
+
+    /* ==========================================================================
+       13. CUSTOM MODAL KONFIRMASI (MENGGANTIKAN ALERT/CONFIRM)
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(4px);
+      z-index: 10000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #FFFFFF;
+      border: 4px solid var(--sonic-dark-blue);
+      border-radius: 20px;
+      max-width: 440px;
+      width: 100%;
+      padding: 24px;
+      text-align: center;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+      animation: pageFadeIn 0.25s ease;
+    }
+
+    /* Confetti Victory Canvas */
+    #victoryCanvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9000;
+    }
+
+    /* ==========================================================================
+       14. RESPONSIVITAS MOBILE & TABLET
+       ========================================================================== */
+    @media (max-width: 820px) {
+      .hero-banner {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .hero-title {
+        font-size: 1.9rem;
+      }
+      .boss-arena {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .boss-arena svg {
+        margin: 0 auto;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .hud-title { font-size: 1rem; }
+      .nav-btn { font-size: 0.78rem; padding: 7px 10px; }
+      .game-card { padding: 16px; }
+      .section-title { font-size: 1.45rem; }
+      .formula-display { font-size: 1rem; }
+    }
+
+    @media print {
+      .hud-header, .nav-wrapper, .green-hill-ground, .bg-clouds, .no-print {
+        display: none !important;
+      }
+      body {
+        background: #FFFFFF !important;
+        padding-bottom: 0;
+      }
+      .report-card {
+        box-shadow: none;
+        border: 3px solid #000000;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Latar Awan & Tanah Green Hill Zone -->
+  <div class="bg-clouds" aria-hidden="true">
+    <div class="cloud cloud-1"></div>
+    <div class="cloud cloud-2"></div>
+  </div>
+  <div class="green-hill-ground" aria-hidden="true"></div>
+
+  <!-- Canvas Confetti Kemenangan -->
+  <canvas id="victoryCanvas"></canvas>
+
+  <!-- Overlay Animasi Sonic Berlari Saat Pindah Halaman -->
+  <div id="sonicTransition" class="sonic-transition-overlay" aria-hidden="true">
+    <div class="sonic-runner">
+      <div class="speed-lines"></div>
+      <!-- Mini Sonic Running SVG -->
+      <svg width="95" height="95" viewBox="0 0 120 120">
+        <ellipse cx="60" cy="108" rx="34" ry="7" fill="rgba(0,0,0,0.25)"/>
+        <!-- Duri Sonic miring berlari -->
+        <path d="M55 25 L10 15 L45 45 L5 48 L45 65 L15 78 L58 75 Z" fill="#0055FF" stroke="#001F66" stroke-width="3"/>
+        <circle cx="66" cy="52" r="28" fill="#0055FF" stroke="#001F66" stroke-width="3"/>
+        <!-- Wajah & Mata -->
+        <path d="M64 42 Q88 38 92 56 Q88 72 64 68 Z" fill="#FDE68A" stroke="#001F66" stroke-width="2.5"/>
+        <ellipse cx="75" cy="46" rx="6" ry="10" fill="#FFFFFF" stroke="#001F66" stroke-width="2"/>
+        <circle cx="77" cy="46" r="3.5" fill="#16A34A"/>
+        <ellipse cx="93" cy="54" rx="5" ry="3.5" fill="#0F172A"/>
+        <!-- Sepatu Merah Sonic Berputar -->
+        <ellipse cx="48" cy="95" rx="16" ry="10" transform="rotate(-25 48 95)" fill="#E60012" stroke="#001F66" stroke-width="3"/>
+        <rect x="40" y="90" width="16" height="5" transform="rotate(-25 48 95)" fill="#FFFFFF"/>
+        <ellipse cx="80" cy="92" rx="16" ry="10" transform="rotate(20 80 92)" fill="#E60012" stroke="#001F66" stroke-width="3"/>
+        <rect x="72" y="88" width="16" height="5" transform="rotate(20 80 92)" fill="#FFFFFF"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       HEADER / HUD DASHBOARD GAME
+       ======================================================================== -->
+  <header class="hud-header">
+    <div class="hud-container">
+      <div class="hud-brand" onclick="navigateTo('home')" title="Kembali ke Home">
+        <!-- Logo Golden Ring SVG -->
+        <svg width="36" height="36" viewBox="0 0 60 60" class="ring-spin">
+          <circle cx="30" cy="30" r="22" fill="none" stroke="#B45309" stroke-width="9"/>
+          <circle cx="30" cy="30" r="22" fill="none" stroke="#FFD700" stroke-width="6"/>
+          <path d="M18 16 A 18 18 0 0 1 38 14" fill="none" stroke="#FFFBEB" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <div>
+          <div class="hud-title">SONIC: PROBABILITY ADVENTURE</div>
+          <div class="hud-subtitle">Matematika SMA • Materi Peluang</div>
+        </div>
+      </div>
+
+      <div class="hud-stats">
+        <!-- Nama Siswa -->
+        <div class="hud-pill" title="Nama Pemain / Siswa">
+          <span>🦔</span>
+          <span id="hudPlayerName">Pemain Sonic</span>
+        </div>
+
+        <!-- Golden Rings Counter -->
+        <div class="hud-pill hud-ring-pill" id="hudRingPill" title="Total Golden Rings Terkumpul">
+          <svg width="20" height="20" viewBox="0 0 60 60">
+            <circle cx="30" cy="30" r="21" fill="none" stroke="#FFD700" stroke-width="8"/>
+            <circle cx="30" cy="30" r="21" fill="none" stroke="#FFFBEB" stroke-width="2"/>
+          </svg>
+          <span id="hudRingsCount">0</span> Rings
+        </div>
+
+        <!-- Progress Bar Belajar -->
+        <div class="hud-progress-wrap" title="Persentase Penyelesaian Belajar">
+          <span style="font-size:0.78rem; font-weight:700; color:#BAE6FD;">Progres:</span>
+          <div class="hud-progress-bar">
+            <div class="hud-progress-fill" id="hudProgressFill"></div>
+          </div>
+          <span id="hudProgressText" style="font-size:0.8rem; font-weight:800; color:#FDE047;">0%</span>
+        </div>
+
+        <!-- Tombol Kontrol HUD -->
+        <div class="hud-controls">
+          <button type="button" class="btn-hud" id="btnMusicToggle" onclick="toggleMusic()" title="Musik Latar ON/OFF">
+            🔇 Musik OFF
+          </button>
+          <button type="button" class="btn-hud" onclick="toggleFullscreen()" title="Layar Penuh (Fullscreen)">
+            ⛶ Layar Penuh
+          </button>
+          <button type="button" class="btn-hud danger" onclick="openResetModal()" title="Ulangi Seluruh Pembelajaran">
+            ↺ Reset
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       NAVIGASI 9 MENU UTAMA
+       ======================================================================== -->
+  <nav class="nav-wrapper no-print" aria-label="Menu Utama">
+    <div class="nav-bar" id="mainNavBar">
+      <button type="button" class="nav-btn active" data-page="home" onclick="navigateTo('home')">🏠 HOME</button>
+      <button type="button" class="nav-btn" data-page="petunjuk" onclick="navigateTo('petunjuk')">📘 PETUNJUK</button>
+      <button type="button" class="nav-btn" data-page="tujuan" onclick="navigateTo('tujuan')">🎯 TUJUAN</button>
+      <button type="button" class="nav-btn" data-page="materi" onclick="navigateTo('materi')">🗺️ MATERI (4 ZONA)</button>
+      <button type="button" class="nav-btn" data-page="contoh" onclick="navigateTo('contoh')">💡 CONTOH SOAL</button>
+      <button type="button" class="nav-btn" data-page="latihan" onclick="navigateTo('latihan')">⚡ LATIHAN PG</button>
+      <button type="button" class="nav-btn" data-page="boss" onclick="navigateTo('boss')">🤖 BOSS BATTLE</button>
+      <button type="button" class="nav-btn" data-page="refleksi" onclick="navigateTo('refleksi')">💭 REFLEKSI</button>
+      <button type="button" class="nav-btn" data-page="hasil" onclick="navigateTo('hasil')">🏆 HASIL</button>
+    </div>
+  </nav>
+
+  <!-- ========================================================================
+       KONTEN UTAMA (9 HALAMAN TERPISAH)
+       ======================================================================== -->
+  <main class="main-container">
+
+    <!-- ======================================================================
+         1. HALAMAN HOME
+         ====================================================================== -->
+    <section id="page-home" class="page-section active">
+      <div class="hero-banner">
+        <div>
+          <span class="section-badge">🌟 MEDIA PEMBELAJARAN INTERAKTIF SMA</span>
+          <h1 class="hero-title">SONIC: PROBABILITY ADVENTURE</h1>
+          <p class="hero-desc">
+            Selamat datang di dunia petualangan Matematika! Bantu <strong>Sonic, Tails, Knuckles, dan Amy</strong> mengumpulkan <em>Golden Rings</em> dengan menaklukkan 4 Zona Materi Peluang dan mengalahkan mesin perhitungan milik <strong>Dr. Eggman</strong>!
+          </p>
+
+          <div class="player-input-box">
+            <label for="inputStudentName">Masukkan Nama Petualang (Siswa) untuk Rapor & Sertifikat:</label>
+            <input type="text" id="inputStudentName" class="player-input" placeholder="Contoh: Raka Pratama - XII IPA 1" maxlength="45" />
+            <button type="button" class="btn-arcade btn-gold" onclick="saveStudentName()">💾 Simpan Nama</button>
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:12px;">
+            <button type="button" class="btn-arcade btn-gold" style="font-size:1.1rem;" onclick="navigateTo('materi')">
+              🚀 MULAI PETUALANGAN
+            </button>
+            <button type="button" class="btn-arcade btn-secondary" onclick="navigateTo('petunjuk')">
+              📘 Cara Bermain
+            </button>
+          </div>
+        </div>
+
+        <!-- Ilustrasi SVG Karakter Sonic Utama -->
+        <div class="hero-character-stage">
+          <svg class="sonic-float" width="230" height="230" viewBox="0 0 240 240" role="img" aria-label="Ilustrasi Sonic the Hedgehog">
+            <!-- Aura Cincin Emas -->
+            <circle cx="120" cy="120" r="96" fill="none" stroke="#FFD700" stroke-width="6" stroke-dasharray="18 10" opacity="0.75"/>
+            <ellipse cx="120" cy="218" rx="60" ry="12" fill="rgba(0,0,0,0.3)"/>
+            <!-- Duri Belakang Sonic -->
+            <path d="M105 42 L25 32 L85 75 L15 88 L82 112 L30 142 L95 135 Z" fill="#0044CC" stroke="#001A57" stroke-width="4" stroke-linejoin="round"/>
+            <!-- Badan & Perut -->
+            <ellipse cx="122" cy="146" rx="34" ry="42" fill="#0055FF" stroke="#001A57" stroke-width="4"/>
+            <ellipse cx="126" cy="148" rx="21" ry="28" fill="#FDE68A" stroke="#001A57" stroke-width="3"/>
+            <!-- Tangan & Sarung Tangan Putih -->
+            <path d="M92 132 Q68 145 78 165" fill="none" stroke="#FDE68A" stroke-width="11" stroke-linecap="round"/>
+            <circle cx="80" cy="166" r="14" fill="#FFFFFF" stroke="#001A57" stroke-width="3.5"/>
+            <path d="M150 132 Q178 122 182 102" fill="none" stroke="#FDE68A" stroke-width="11" stroke-linecap="round"/>
+            <circle cx="182" cy="98" r="15" fill="#FFFFFF" stroke="#001A57" stroke-width="3.5"/>
+            <!-- Kepala Sonic -->
+            <circle cx="122" cy="82" r="46" fill="#0055FF" stroke="#001A57" stroke-width="4"/>
+            <!-- Telinga -->
+            <polygon points="88,48 92,16 112,42" fill="#0055FF" stroke="#001A57" stroke-width="3.5"/>
+            <polygon points="93,44 95,24 107,41" fill="#FDE68A"/>
+            <polygon points="132,42 152,16 156,48" fill="#0055FF" stroke="#001A57" stroke-width="3.5"/>
+            <polygon points="136,41 148,24 151,44" fill="#FDE68A"/>
+            <!-- Area Mulut / Moncong -->
+            <path d="M88 86 Q122 72 158 86 Q162 114 122 116 Q84 114 88 86 Z" fill="#FDE68A" stroke="#001A57" stroke-width="3"/>
+            <!-- Mata Khas Sonic -->
+            <path d="M96 62 Q112 52 122 72 Q132 52 148 62 Q152 86 122 86 Q92 86 96 62 Z" fill="#FFFFFF" stroke="#001A57" stroke-width="3"/>
+            <ellipse cx="112" cy="73" rx="5.5" ry="10" fill="#16A34A"/>
+            <circle cx="112" cy="73" r="3" fill="#000000"/>
+            <circle cx="114" cy="69" r="2" fill="#FFFFFF"/>
+            <ellipse cx="133" cy="73" rx="5.5" ry="10" fill="#16A34A"/>
+            <circle cx="133" cy="73" r="3" fill="#000000"/>
+            <circle cx="135" cy="69" r="2" fill="#FFFFFF"/>
+            <!-- Hidung & Senyum Percaya Diri -->
+            <ellipse cx="124" cy="88" rx="7" ry="4.5" fill="#0F172A"/>
+            <path d="M106 101 Q126 110 144 98" fill="none" stroke="#001A57" stroke-width="3" stroke-linecap="round"/>
+            <!-- Kaki & Sepatu Merah-Putih -->
+            <rect x="103" y="182" width="10" height="22" fill="#0055FF" stroke="#001A57" stroke-width="3"/>
+            <rect x="131" y="182" width="10" height="22" fill="#0055FF" stroke="#001A57" stroke-width="3"/>
+            <path d="M84 205 Q105 193 120 207 L118 216 L82 216 Z" fill="#E60012" stroke="#001A57" stroke-width="3.5"/>
+            <rect x="97" y="199" width="9" height="16" fill="#FFFFFF" stroke="#001A57" stroke-width="2"/>
+            <path d="M124 207 Q139 193 160 205 L162 216 L126 216 Z" fill="#E60012" stroke="#001A57" stroke-width="3.5"/>
+            <rect x="138" y="199" width="9" height="16" fill="#FFFFFF" stroke="#001A57" stroke-width="2"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Tim Karakter Pendamping Belajar -->
+      <div class="game-card">
+        <span class="section-badge">👥 TIM PETUALANG PELUANG</span>
+        <h2 class="section-title">Kenali Karakter Pemandu Belajarmu</h2>
+        <p class="section-lead">Setiap karakter akan menemanimu memahami konsep Peluang Matematika SMA di setiap tahapan misi.</p>
+
+        <div class="characters-grid">
+          <!-- Sonic -->
+          <div class="char-card" style="border-color:#0055FF;">
+            <svg width="76" height="76" viewBox="0 0 100 100">
+              <circle cx="50" cy="50" r="36" fill="#0055FF" stroke="#001A57" stroke-width="3"/>
+              <path d="M22 35 L6 25 L20 50 L6 62 L24 66" fill="#0055FF" stroke="#001A57" stroke-width="3"/>
+              <ellipse cx="52" cy="58" rx="22" ry="15" fill="#FDE68A" stroke="#001A57" stroke-width="2.5"/>
+              <circle cx="43" cy="44" r="7" fill="#FFFFFF"/><circle cx="44" cy="44" r="3.5" fill="#16A34A"/>
+              <circle cx="60" cy="44" r="7" fill="#FFFFFF"/><circle cx="59" cy="44" r="3.5" fill="#16A34A"/>
+              <ellipse cx="52" cy="54" rx="5" ry="3" fill="#000"/>
+            </svg>
+            <h3 style="color:#0033AA;">Sonic</h3>
+            <span class="char-role" style="background:#DBEAFE; color:#1E40AF;">Pemimpin Misi</span>
+            <p style="font-size:0.86rem; color:#475569;">Memandu konsep dasar peluang dan kecepatan menyelesaikan latihan pilihan ganda.</p>
+          </div>
+
+          <!-- Tails -->
+          <div class="char-card" style="border-color:#F59E0B;">
+            <svg width="76" height="76" viewBox="0 0 100 100">
+              <polygon points="22,36 26,12 44,30" fill="#F59E0B" stroke="#78350F" stroke-width="3"/>
+              <polygon points="78,36 74,12 56,30" fill="#F59E0B" stroke="#78350F" stroke-width="3"/>
+              <circle cx="50" cy="52" r="34" fill="#F59E0B" stroke="#78350F" stroke-width="3"/>
+              <path d="M20 58 Q50 48 80 58 Q74 82 50 82 Q26 82 20 58 Z" fill="#FFFFFF" stroke="#78350F" stroke-width="2.5"/>
+              <circle cx="40" cy="46" r="7" fill="#FFFFFF" stroke="#78350F" stroke-width="2"/><circle cx="41" cy="46" r="3.5" fill="#0284C7"/>
+              <circle cx="60" cy="46" r="7" fill="#FFFFFF" stroke="#78350F" stroke-width="2"/><circle cx="59" cy="46" r="3.5" fill="#0284C7"/>
+              <circle cx="50" cy="58" r="4" fill="#0F172A"/>
+            </svg>
+            <h3 style="color:#B45309;">Tails</h3>
+            <span class="char-role" style="background:#FEF3C7; color:#92400E;">Ahli Analisis & Rumus</span>
+            <p style="font-size:0.86rem; color:#475569;">Membantu menguraikan ruang sampel, aturan penjumlahan, dan perkalian peluang.</p>
+          </div>
+
+          <!-- Knuckles -->
+          <div class="char-card" style="border-color:#DC2626;">
+            <svg width="76" height="76" viewBox="0 0 100 100">
+              <circle cx="50" cy="50" r="35" fill="#E60012" stroke="#7F1D1D" stroke-width="3"/>
+              <path d="M18 42 Q10 68 22 82" fill="none" stroke="#E60012" stroke-width="11" stroke-linecap="round"/>
+              <path d="M82 42 Q90 68 78 82" fill="none" stroke="#E60012" stroke-width="11" stroke-linecap="round"/>
+              <ellipse cx="50" cy="60" rx="20" ry="15" fill="#FDE68A" stroke="#7F1D1D" stroke-width="2.5"/>
+              <circle cx="41" cy="45" r="6.5" fill="#FFFFFF"/><circle cx="42" cy="45" r="3" fill="#7C3AED"/>
+              <circle cx="59" cy="45" r="6.5" fill="#FFFFFF"/><circle cx="58" cy="45" r="3" fill="#7C3AED"/>
+              <ellipse cx="50" cy="56" rx="5" ry="3.5" fill="#000"/>
+            </svg>
+            <h3 style="color:#B91C1C;">Knuckles</h3>
+            <span class="char-role" style="background:#FEE2E2; color:#991B1B;">Penjaga Tantangan</span>
+            <p style="font-size:0.86rem; color:#475569;">Menjaga Zona Mystic Cave serta menguji ketangguhan logika kejadian bersyarat.</p>
+          </div>
+
+          <!-- Amy -->
+          <div class="char-card" style="border-color:#EC4899;">
+            <svg width="76" height="76" viewBox="0 0 100 100">
+              <circle cx="50" cy="52" r="34" fill="#F472B6" stroke="#831843" stroke-width="3"/>
+              <path d="M22 44 Q50 28 78 44" fill="none" stroke="#E60012" stroke-width="7" stroke-linecap="round"/>
+              <ellipse cx="50" cy="60" rx="21" ry="15" fill="#FDE68A" stroke="#831843" stroke-width="2.5"/>
+              <circle cx="41" cy="47" r="6.5" fill="#FFFFFF"/><circle cx="42" cy="47" r="3" fill="#16A34A"/>
+              <circle cx="59" cy="47" r="6.5" fill="#FFFFFF"/><circle cx="58" cy="47" r="3" fill="#16A34A"/>
+              <ellipse cx="50" cy="56" rx="4.5" ry="3" fill="#000"/>
+            </svg>
+            <h3 style="color:#BE185D;">Amy Rose</h3>
+            <span class="char-role" style="background:#FCE7F3; color:#9D174D;">Pemandu Refleksi</span>
+            <p style="font-size:0.86rem; color:#475569;">Mendampingi evaluasi diri dan mencatat pencapaian belajar hingga garis finis.</p>
+          </div>
+
+          <!-- Dr. Eggman -->
+          <div class="char-card" style="border-color:#1E293B; background:#FFF1F2;">
+            <svg width="76" height="76" viewBox="0 0 100 100">
+              <circle cx="50" cy="48" r="32" fill="#FDBA74" stroke="#7F1D1D" stroke-width="3"/>
+              <!-- Kacamata Eggman -->
+              <circle cx="38" cy="42" r="10" fill="#1D4ED8" stroke="#0F172A" stroke-width="3"/>
+              <circle cx="62" cy="42" r="10" fill="#1D4ED8" stroke="#0F172A" stroke-width="3"/>
+              <line x1="48" y1="42" x2="52" y2="42" stroke="#0F172A" stroke-width="3"/>
+              <!-- Hidung Merah & Kumis Lebat -->
+              <circle cx="50" cy="52" r="7" fill="#E60012"/>
+              <path d="M50 58 L12 52 L22 65 L14 72 L48 64 Z" fill="#9A3412" stroke="#431407" stroke-width="2"/>
+              <path d="M50 58 L88 52 L78 65 L86 72 L52 64 Z" fill="#9A3412" stroke="#431407" stroke-width="2"/>
+            </svg>
+            <h3 style="color:#881337;">Dr. Eggman</h3>
+            <span class="char-role" style="background:#881337; color:#FFFFFF;">Final Boss (Essay)</span>
+            <p style="font-size:0.86rem; color:#475569;">Lawan utama di Boss Battle! Kalahkan dia dengan menyelesaikan 3 soal uraian.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         2. HALAMAN PETUNJUK PENGGUNAAN
+         ====================================================================== -->
+    <section id="page-petunjuk" class="page-section">
+      <div class="game-card">
+        <span class="section-badge">📘 PANDUAN PETUALANG</span>
+        <h2 class="section-title">Petunjuk Penggunaan Media Pembelajaran</h2>
+        <p class="section-lead">Ikuti aturan main berikut agar kamu bisa menyelesaikan seluruh zona dan mendapatkan skor maksimal!</p>
+
+        <div class="zones-grid">
+          <div class="materi-block" style="border-left: 6px solid #0055FF;">
+            <h3>1️⃣ Eksplorasi 4 Zona Materi</h3>
+            <p>Buka menu <strong>MATERI (4 ZONA)</strong> secara berurutan mulai dari <em>Green Hill Zone</em> hingga <em>Mystic Cave</em>. Pelajari setiap rumus dan klik tombol <strong>"Tandai Zona Selesai"</strong> di bagian bawah setiap zona untuk meraih Achievement Zona.</p>
+          </div>
+          <div class="materi-block" style="border-left: 6px solid #16A34A;">
+            <h3>2️⃣ Pahami 5 Contoh Soal</h3>
+            <p>Masuk ke menu <strong>CONTOH SOAL</strong>. Setiap soal dilengkapi format terstruktur: <em>Diketahui, Ditanya, Penyelesaian, dan Kesimpulan</em>. Klik tombol pembuka langkah untuk melatih pemahamanmu sebelum kuis.</p>
+          </div>
+          <div class="materi-block" style="border-left: 6px solid #F59E0B;">
+            <h3>3️⃣ Kumpulkan Golden Rings</h3>
+            <p>Kerjakan <strong>10 Soal Pilihan Ganda</strong> di menu <strong>LATIHAN PG</strong>. Setiap jawaban benar bernilai <strong>+10 Golden Rings</strong> (maksimal 100 Rings dari PG). Poin hanya diberikan satu kali per soal sehingga hasil tetap jujur dan adil.</p>
+          </div>
+          <div class="materi-block" style="border-left: 6px solid #DC2626;">
+            <h3>4️⃣ Kalahkan Dr. Eggman</h3>
+            <p>Hadapi <strong>BOSS BATTLE</strong> yang berisi 3 soal essay kontekstual. Ketikkan langkah perhitungan dan kesimpulanmu, lalu tekan tombol serang untuk mengurangi HP Dr. Eggman dan memperoleh nilai essay (maksimal 100).</p>
+          </div>
+          <div class="materi-block" style="border-left: 6px solid #8B5CF6;">
+            <h3>5️⃣ Isi Refleksi & Lihat Rapor</h3>
+            <p>Isi evaluasi pemahaman di menu <strong>REFLEKSI</strong>, lalu buka menu <strong>HASIL</strong> untuk melihat Nilai Akhir (<strong>60% Pilihan Ganda + 40% Essay</strong>), sertifikat kelulusan, dan pesan motivasi.</p>
+          </div>
+          <div class="materi-block" style="border-left: 6px solid #0284C7;">
+            <h3>6️⃣ Fitur Kontrol & Penyimpanan</h3>
+            <p>Progresmu tersimpan otomatis di browser (<code>localStorage</code>). Gunakan tombol di bagian atas layar untuk menyalakan musik latar retro, masuk mode layar penuh, atau mereset permainan dari awal.</p>
+          </div>
+        </div>
+
+        <div style="margin-top:16px; display:flex; gap:12px; flex-wrap:wrap;">
+          <button type="button" class="btn-arcade btn-primary" onclick="navigateTo('tujuan')">Lanjut ke Tujuan Pembelajaran ➡️</button>
+          <button type="button" class="btn-arcade btn-gold" onclick="navigateTo('materi')">Langsung ke Peta Materi 🗺️</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         3. HALAMAN TUJUAN PEMBELAJARAN
+         ====================================================================== -->
+    <section id="page-tujuan" class="page-section">
+      <div class="game-card">
+        <span class="section-badge">🎯 MISI KOMPETENSI SMA</span>
+        <h2 class="section-title">Tujuan Pembelajaran</h2>
+        <p class="section-lead">Setelah mengikuti seluruh rangkaian petualangan pada media pembelajaran <strong>SONIC: PROBABILITY ADVENTURE</strong>, peserta didik diharapkan mampu:</p>
+
+        <div style="display:grid; gap:14px;">
+          <div class="materi-block" style="display:flex; align-items:flex-start; gap:14px; border-color:#3B82F6;">
+            <div style="background:#0055FF; color:#FFD700; font-family:'Fredoka'; font-size:1.3rem; width:44px; height:44px; border-radius:12px; display:flex; align-items:center; justify-content:center; flex-shrink:0;">01</div>
+            <div>
+              <h3>Menentukan Peluang Kejadian Saling Bebas dan Kejadian Bersyarat</h3>
+              <p>Menganalisis hubungan dua kejadian yang tidak saling memengaruhi (saling bebas) maupun kejadian kedua yang dipengaruhi oleh terjadinya kejadian pertama (bersyarat) serta menghitung peluangnya secara tepat.</p>
+            </div>
+          </div>
+
+          <div class="materi-block" style="display:flex; align-items:flex-start; gap:14px; border-color:#10B981;">
+            <div style="background:#16A34A; color:#FFFFFF; font-family:'Fredoka'; font-size:1.3rem; width:44px; height:44px; border-radius:12px; display:flex; align-items:center; justify-content:center; flex-shrink:0;">02</div>
+            <div>
+              <h3>Menyelesaikan Masalah dengan Aturan Penjumlahan dan Perkalian</h3>
+              <p>Menerapkan prinsip aturan penjumlahan (untuk kata hubung <em>"atau"</em>) dan aturan perkalian (untuk kata hubung <em>"dan"</em>) dalam berbagai konteks percobaan acak seperti pelemparan dadu, koin, dan pengambilan kartu.</p>
+            </div>
+          </div>
+
+          <div class="materi-block" style="display:flex; align-items:flex-start; gap:14px; border-color:#F59E0B;">
+            <div style="background:#D97706; color:#FFFFFF; font-family:'Fredoka'; font-size:1.3rem; width:44px; height:44px; border-radius:12px; display:flex; align-items:center; justify-content:center; flex-shrink:0;">03</div>
+            <div>
+              <h3>Menghitung Peluang Dua Kejadian Saling Lepas dan Tidak Saling Lepas</h3>
+              <p>Mengidentifikasi ada tidaknya irisan antara dua kejadian ($A \cap B$) sehingga dapat menentukan rumus peluang gabungan yang sesuai.</p>
+            </div>
+          </div>
+
+          <div class="materi-block" style="display:flex; align-items:flex-start; gap:14px; border-color:#EC4899;">
+            <div style="background:#DB2777; color:#FFFFFF; font-family:'Fredoka'; font-size:1.3rem; width:44px; height:44px; border-radius:12px; display:flex; align-items:center; justify-content:center; flex-shrink:0;">04</div>
+            <div>
+              <h3>Menerapkan Konsep Peluang dalam Kehidupan Sehari-hari</h3>
+              <p>Memodelkan permasalahan nyata seperti prakiraan cuaca, kontrol kualitas produksi, permainan, serta pengambilan keputusan berbasis risiko ke dalam perhitungan peluang matematis.</p>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:18px;">
+          <button type="button" class="btn-arcade btn-gold" onclick="navigateTo('materi')">🗺️ Mulai Jelajahi Zona Materi</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         4. HALAMAN MATERI PEMBELAJARAN (4 ZONA PETUALANGAN)
+         ====================================================================== -->
+    <section id="page-materi" class="page-section">
+      <!-- Tampilan Peta Pemilihan 4 Zona -->
+      <div id="zoneMapView" class="game-card">
+        <span class="section-badge">🗺️ WORLD MAP • PILIH ZONA</span>
+        <h2 class="section-title">Peta Petualangan Materi Peluang</h2>
+        <p class="section-lead">Pilih salah satu dari 4 zona di bawah ini untuk mempelajari konsep, rumus lengkap beserta keterangan simbol, dan contoh penerapannya.</p>
+
+        <div class="zones-grid">
+          <!-- Card Zone 1 -->
+          <div class="zone-card zone-1-bg" onclick="openZone(1)">
+            <span class="zone-status-badge" id="zoneBadge1">Belum Selesai</span>
+            <div>
+              <div style="font-size:2rem; margin-bottom:6px;">🌴</div>
+              <div style="font-size:0.8rem; font-weight:800; opacity:0.9;">STAGE 1</div>
+              <h3 style="font-size:1.4rem; margin-bottom:8px;">GREEN HILL ZONE</h3>
+              <p style="font-size:0.9rem; opacity:0.95; line-height:1.5;">
+                Pengertian Peluang, Ruang Sampel ($S$), Titik Sampel, Kejadian ($A$), dan Rumus Peluang Dasar.
+              </p>
+            </div>
+            <div style="margin-top:16px; font-family:'Fredoka'; font-size:0.95rem;">Masuk Zona ➡️</div>
+          </div>
+
+          <!-- Card Zone 2 -->
+          <div class="zone-card zone-2-bg" onclick="openZone(2)">
+            <span class="zone-status-badge" id="zoneBadge2">Belum Selesai</span>
+            <div>
+              <div style="font-size:2rem; margin-bottom:6px;">🏭</div>
+              <div style="font-size:0.8rem; font-weight:800; opacity:0.9;">STAGE 2</div>
+              <h3 style="font-size:1.4rem; margin-bottom:8px;">CHEMICAL PLANT ZONE</h3>
+              <p style="font-size:0.9rem; opacity:0.95; line-height:1.5;">
+                Aturan Penjumlahan Peluang: Kejadian Saling Lepas vs Tidak Saling Lepas beserta perbedaan & rumus.
+              </p>
+            </div>
+            <div style="margin-top:16px; font-family:'Fredoka'; font-size:0.95rem;">Masuk Zona ➡️</div>
+          </div>
+
+          <!-- Card Zone 3 -->
+          <div class="zone-card zone-3-bg" onclick="openZone(3)">
+            <span class="zone-status-badge" id="zoneBadge3">Belum Selesai</span>
+            <div>
+              <div style="font-size:2rem; margin-bottom:6px;">🚀</div>
+              <div style="font-size:0.8rem; font-weight:800; opacity:0.9;">STAGE 3</div>
+              <h3 style="font-size:1.4rem; margin-bottom:8px;">STARDUST SPEEDWAY</h3>
+              <p style="font-size:0.9rem; opacity:0.95; line-height:1.5;">
+                Aturan Perkalian Peluang: Kejadian Saling Bebas, Kejadian Bersyarat, dan hubungan keduanya.
+              </p>
+            </div>
+            <div style="margin-top:16px; font-family:'Fredoka'; font-size:0.95rem;">Masuk Zona ➡️</div>
+          </div>
+
+          <!-- Card Zone 4 -->
+          <div class="zone-card zone-4-bg" onclick="openZone(4)">
+            <span class="zone-status-badge" id="zoneBadge4">Belum Selesai</span>
+            <div>
+              <div style="font-size:2rem; margin-bottom:6px;">💎</div>
+              <div style="font-size:0.8rem; font-weight:800; opacity:0.9;">STAGE 4</div>
+              <h3 style="font-size:1.4rem; margin-bottom:8px;">MYSTIC CAVE</h3>
+              <p style="font-size:0.9rem; opacity:0.95; line-height:1.5;">
+                Tabel Perbandingan Lengkap Semua Kejadian, Rangkuman Rumus, dan Penerapan Sehari-hari.
+              </p>
+            </div>
+            <div style="margin-top:16px; font-family:'Fredoka'; font-size:0.95rem;">Masuk Zona ➡️</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kontainer Detail Zona Aktif -->
+      <div id="zoneDetailView" class="game-card" style="display:none;">
+        <div id="zoneDetailContent"></div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         5. HALAMAN CONTOH SOAL (5 CONTOH LENGKAP TERSTRUKTUR)
+         ====================================================================== -->
+    <section id="page-contoh" class="page-section">
+      <div class="game-card">
+        <span class="section-badge">💡 ARENA LATIHAN TERBIMBING</span>
+        <h2 class="section-title">Contoh Soal & Pembahasan Terstruktur</h2>
+        <p class="section-lead">Pelajari 5 tipe utama soal peluang SMA berikut ini. Klik tombol <strong>"Lihat Pembahasan Lengkap"</strong> pada setiap soal untuk memunculkan rincian <em>Diketahui, Ditanya, Penyelesaian, dan Kesimpulan</em>.</p>
+
+        <div id="examplesContainer"></div>
+
+        <div style="margin-top:18px; display:flex; gap:12px; flex-wrap:wrap;">
+          <button type="button" class="btn-arcade btn-gold" onclick="navigateTo('latihan')">⚡ Lanjut ke Latihan 10 Soal PG ➡️</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         6. HALAMAN LATIHAN PILIHAN GANDA (10 SOAL)
+         ====================================================================== -->
+    <section id="page-latihan" class="page-section">
+      <div class="game-card">
+        <span class="section-badge">⚡ RING CHALLENGE • 10 SOAL PILIHAN GANDA</span>
+        <h2 class="section-title">Latihan Pilihan Ganda Peluang</h2>
+        <p class="section-lead">Pilih satu jawaban yang paling tepat (A, B, C, D, atau E), lalu tekan <strong>Periksa Jawaban</strong>. Setiap jawaban benar memberikan <strong>+10 Golden Rings</strong> (maksimal 1 kali per soal).</p>
+
+        <!-- Bar Progres Soal -->
+        <div class="quiz-top-bar">
+          <div>
+            <strong id="quizQuestionIndicator" style="color:var(--sonic-dark-blue); font-size:1.05rem;">Soal 1 dari 10</strong>
+            <div style="font-size:0.84rem; color:#475569;" id="quizTopicBadge">Topik: Ruang Sampel & Peluang Dasar</div>
+          </div>
+          <div style="display:flex; align-items:center; gap:12px;">
+            <span style="font-weight:700; color:#15803D;">Benar: <span id="quizCorrectCount">0</span>/10</span>
+            <span style="font-weight:700; color:#B45309;">Ring PG: <span id="quizRingsEarned">0</span></span>
+          </div>
+        </div>
+
+        <!-- Navigasi Nomor Soal 1-10 -->
+        <div class="quiz-dots" id="quizDotsNav"></div>
+
+        <!-- Area Pertanyaan Aktif -->
+        <div id="quizActiveArea">
+          <div class="materi-block" style="background:#FFFFFF; border-color:#60A5FA;">
+            <div id="quizQuestionText" style="font-size:1.05rem; font-weight:600; line-height:1.65; color:#0F172A;"></div>
+          </div>
+
+          <div id="quizOptionsList"></div>
+
+          <!-- Tombol Aksi Soal -->
+          <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:16px;">
+            <button type="button" class="btn-arcade btn-secondary" id="btnPrevQuiz" onclick="changeQuizQuestion(-1)">⬅️ Sebelumnya</button>
+            <button type="button" class="btn-arcade btn-gold" id="btnCheckQuiz" onclick="checkQuizAnswer()">✔️ Periksa Jawaban</button>
+            <button type="button" class="btn-arcade btn-primary" id="btnNextQuiz" onclick="changeQuizQuestion(1)">Soal Berikutnya ➡️</button>
+          </div>
+
+          <!-- Feedback & Pembahasan -->
+          <div id="quizFeedbackBox" class="feedback-box"></div>
+        </div>
+
+        <!-- Rekap Akhir Latihan PG -->
+        <div id="quizSummaryArea" style="display:none; margin-top:20px; background:#EFF6FF; border:3px solid var(--sonic-blue); border-radius:16px; padding:20px; text-align:center;">
+          <h3 style="font-size:1.5rem; color:var(--sonic-dark-blue); margin-bottom:8px;">🎉 Ring Challenge Selesai!</h3>
+          <p id="quizSummaryText" style="font-size:1.05rem; margin-bottom:16px;"></p>
+          <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
+            <button type="button" class="btn-arcade btn-secondary" onclick="reviewQuizFromStart()">🔍 Tinjau Ulang Soal 1-10</button>
+            <button type="button" class="btn-arcade btn-red" onclick="navigateTo('boss')">🤖 Tantang Boss Battle (Essay) ➡️</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         7. HALAMAN BOSS BATTLE (3 SOAL ESSAY VS DR. EGGMAN)
+         ====================================================================== -->
+    <section id="page-boss" class="page-section">
+      <div class="game-card">
+        <span class="section-badge" style="background:#FEE2E2; color:#991B1B; border-color:#991B1B;">🤖 FINAL BOSS BATTLE • URAIAN</span>
+        <h2 class="section-title">Boss Battle: Eggman Probability Mech</h2>
+        <p class="section-lead">Kalahkan Dr. Eggman dengan menuliskan langkah penyelesaian untuk 3 soal uraian berikut! Total skor maksimal adalah <strong>100 poin</strong> (berkontribusi 40% terhadap Nilai Akhir).</p>
+
+        <!-- Arena HP Dr. Eggman -->
+        <div class="boss-arena">
+          <svg width="110" height="110" viewBox="0 0 120 120">
+            <rect x="20" y="68" width="80" height="36" rx="14" fill="#334155" stroke="#94A3B8" stroke-width="3"/>
+            <circle cx="60" cy="48" r="32" fill="#FDBA74" stroke="#7F1D1D" stroke-width="3"/>
+            <circle cx="47" cy="41" r="10" fill="#1D4ED8" stroke="#0F172A" stroke-width="3"/>
+            <circle cx="73" cy="41" r="10" fill="#1D4ED8" stroke="#0F172A" stroke-width="3"/>
+            <line x1="57" y1="41" x2="63" y2="41" stroke="#0F172A" stroke-width="3"/>
+            <circle cx="60" cy="52" r="7" fill="#E60012"/>
+            <path d="M60 58 L16 51 L26 65 L18 73 L58 64 Z" fill="#9A3412"/>
+            <path d="M60 58 L104 51 L94 65 L102 73 L62 64 Z" fill="#9A3412"/>
+            <circle cx="42" cy="86" r="6" fill="#EF4444"/>
+            <circle cx="60" cy="86" r="6" fill="#FACC15"/>
+            <circle cx="78" cy="86" r="6" fill="#22C55E"/>
+          </svg>
+          <div class="boss-hp-container">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+              <strong style="font-family:'Fredoka'; font-size:1.25rem; color:#FDE047;">DR. EGGMAN • DEATH EGG ROBOT</strong>
+              <span style="font-family:'JetBrains Mono'; font-weight:700; color:#FCA5A5;">HP Boss: <span id="bossHpText">100</span> / 100</span>
+            </div>
+            <div class="boss-hp-bar">
+              <div class="boss-hp-fill" id="bossHpFill"></div>
+            </div>
+            <p style="font-size:0.84rem; color:#E2E8F0; margin-top:8px;">
+              ℹ️ <em>Catatan Sistem: Penilaian otomatis jawaban essay bersifat perkiraan berdasarkan pencocokan kata kunci konsep, langkah perhitungan, dan nilai akhir sesuai rubrik penilaian.</em>
+            </p>
+          </div>
+        </div>
+
+        <!-- 3 Soal Essay -->
+        <div id="essayContainer"></div>
+
+        <!-- Ringkasan Skor Boss Battle -->
+        <div style="background:#FFF1F2; border:2.5px solid #F43F5E; border-radius:16px; padding:18px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;">
+          <div>
+            <strong style="font-size:1.1rem; color:#881337;">Total Skor Boss Battle (Essay): <span id="totalEssayScoreDisplay" style="font-family:'JetBrains Mono'; font-size:1.3rem;">0</span> / 100</strong>
+            <div style="font-size:0.86rem; color:#9F1239;">Selesaikan ketiga soal untuk menaklukkan Dr. Eggman sepenuhnya!</div>
+          </div>
+          <button type="button" class="btn-arcade btn-primary" onclick="navigateTo('refleksi')">💭 Lanjut ke Refleksi Pembelajaran ➡️</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         8. HALAMAN REFLEKSI PEMBELAJARAN
+         ====================================================================== -->
+    <section id="page-refleksi" class="page-section">
+      <div class="game-card">
+        <span class="section-badge">💭 EVALUASI DIRI & REFLEKSI</span>
+        <h2 class="section-title">Refleksi Pembelajaran</h2>
+        <p class="section-lead">Jawab 7 pertanyaan refleksi berikut untuk mengevaluasi pemahamanmu setelah belajar bersama Sonic dan teman-teman.</p>
+
+        <div id="reflectionQuestionsContainer"></div>
+
+        <div class="refleksi-item" style="background:#EFF6FF; border-color:#60A5FA;">
+          <label for="reflectionFreeText" style="font-weight:800; color:var(--sonic-dark-blue); display:block; margin-bottom:8px;">
+            ✍️ Kolom Refleksi Bebas (Tuliskan pendapat, kesan, atau hal yang paling berkesan selama belajar):
+          </label>
+          <textarea id="reflectionFreeText" class="essay-textarea" placeholder="Tuliskan refleksi belajarmu di sini..."></textarea>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:12px; margin-top:16px;">
+          <button type="button" class="btn-arcade btn-green" onclick="saveReflection()">💾 Simpan Refleksi Pembelajaran</button>
+          <button type="button" class="btn-arcade btn-gold" onclick="navigateTo('hasil')">🏆 Lihat Hasil & Sertifikat Akhir ➡️</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         9. HALAMAN HASIL PEMBELAJARAN (RAPOR & SERTIFIKAT)
+         ====================================================================== -->
+    <section id="page-hasil" class="page-section">
+      <div class="report-card">
+        <div style="text-align:center; border-bottom:3px dashed #93C5FD; padding-bottom:18px; margin-bottom:20px;">
+          <span class="section-badge">🏆 LAPORAN PENCAPAIAN PETUALANGAN</span>
+          <h2 class="section-title" style="font-size:2rem; margin-top:6px;">SERTIFIKAT HASIL BELAJAR</h2>
+          <p style="color:#475569; font-weight:600;">SONIC: PROBABILITY ADVENTURE • MATEMATIKA SMA (PELUANG)</p>
+        </div>
+
+        <!-- Identitas Siswa -->
+        <div style="background:#EFF6FF; border:2px solid #93C5FD; border-radius:14px; padding:16px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;">
+          <div>
+            <div style="font-size:0.82rem; color:#475569; font-weight:700;">NAMA PESERTA DIDIK:</div>
+            <div id="resStudentName" style="font-family:'Fredoka'; font-size:1.5rem; color:var(--sonic-dark-blue);">Pemain Sonic</div>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-size:0.82rem; color:#475569; font-weight:700;">STATUS PENYELESAIAN:</div>
+            <div id="resCompletionStatus" style="font-family:'Fredoka'; font-size:1.1rem; color:#15803D;">Sedang Berpetualang</div>
+          </div>
+        </div>
+
+        <!-- Grid Statistik -->
+        <div class="score-grid">
+          <div class="score-stat-box">
+            <div style="font-size:0.82rem; font-weight:700; color:#475569;">PG BENAR / SALAH</div>
+            <div class="score-stat-val"><span id="resPgCorrect" style="color:#16A34A;">0</span> / <span id="resPgWrong" style="color:#DC2626;">0</span></div>
+            <div style="font-size:0.78rem; color:#64748B;">Dari 10 Soal PG</div>
+          </div>
+
+          <div class="score-stat-box">
+            <div style="font-size:0.82rem; font-weight:700; color:#475569;">NILAI PILIHAN GANDA</div>
+            <div class="score-stat-val" id="resPgScore">0</div>
+            <div style="font-size:0.78rem; color:#64748B;">Bobot 60%</div>
+          </div>
+
+          <div class="score-stat-box">
+            <div style="font-size:0.82rem; font-weight:700; color:#475569;">NILAI BOSS ESSAY</div>
+            <div class="score-stat-val" id="resEssayScore" style="color:#DC2626;">0</div>
+            <div style="font-size:0.78rem; color:#64748B;">Bobot 40%</div>
+          </div>
+
+          <div class="score-stat-box" style="border-color:#F59E0B; background:#FFFBEB;">
+            <div style="font-size:0.82rem; font-weight:700; color:#92400E;">GOLDEN RINGS</div>
+            <div class="score-stat-val" id="resTotalRings" style="color:#D97706;">0</div>
+            <div style="font-size:0.78rem; color:#92400E;">Total Terkumpul</div>
+          </div>
+
+          <div class="score-stat-box">
+            <div style="font-size:0.82rem; font-weight:700; color:#475569;">PROGRES BELAJAR</div>
+            <div class="score-stat-val" id="resProgressPct" style="color:#0284C7;">0%</div>
+            <div style="font-size:0.78rem; color:#64748B;">Kelengkapan Aktivitas</div>
+          </div>
+        </div>
+
+        <!-- Nilai Akhir Transparan -->
+        <div class="final-score-banner">
+          <div style="font-size:0.9rem; color:#BAE6FD; font-weight:700; margin-bottom:4px;">
+            PERHITUNGAN TRANSPARAN: (60% × Nilai PG) + (40% × Nilai Essay)
+          </div>
+          <div id="resFormulaBreakdown" style="font-family:'JetBrains Mono'; font-size:0.95rem; color:#FDE047; margin-bottom:8px;">
+            (0,60 × 0) + (0,40 × 0) = 0,0
+          </div>
+          <div style="font-size:1rem; text-transform:uppercase; letter-spacing:1px;">NILAI AKHIR PEMBELAJARAN</div>
+          <div id="resFinalGrade" style="font-family:'Fredoka'; font-size:3.2rem; color:#FFD700; text-shadow:3px 3px 0 #001A57; line-height:1.1;">0</div>
+          <p id="resMotivationMsg" style="margin-top:10px; font-size:1rem; color:#FFFFFF; max-width:680px; margin-left:auto; margin-right:auto; line-height:1.55;"></p>
+        </div>
+
+        <!-- Achievement Badges -->
+        <div style="margin-top:18px;">
+          <h3 style="color:var(--sonic-dark-blue); margin-bottom:6px;">🏅 Achievement & Chaos Emeralds yang Diraih:</h3>
+          <div class="achievement-list" id="resAchievementsList"></div>
+        </div>
+
+        <!-- Tombol Aksi Hasil -->
+        <div class="no-print" style="margin-top:24px; padding-top:18px; border-top:2px dashed #CBD5E1; display:flex; flex-wrap:wrap; gap:12px; justify-content:center;">
+          <button type="button" class="btn-arcade btn-gold" onclick="triggerVictoryCelebration()">🎉 Rayakan Kemenangan!</button>
+          <button type="button" class="btn-arcade btn-primary" onclick="window.print()">🖨️ Cetak / Simpan PDF Rapor</button>
+          <button type="button" class="btn-arcade btn-red" onclick="openResetModal()">↺ Ulangi Pembelajaran</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================================
+       MODAL KONFIRMASI RESET & PESAN UMUM (TANPA ALERT/CONFIRM)
+       ======================================================================== -->
+  <div id="customModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div id="modalIcon" style="font-size:3rem; margin-bottom:8px;">⚠️</div>
+      <h3 id="modalTitle" style="font-size:1.4rem; color:var(--sonic-dark-blue); margin-bottom:8px;">Konfirmasi</h3>
+      <p id="modalMessage" style="color:#475569; line-height:1.55; margin-bottom:20px;"></p>
+      <div id="modalActions" style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;"></div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       JAVASCRIPT LENGKAP: STATE, AUDIO WEB API, MATERI, KUIS, BOSS, & RAPOR
+       ======================================================================== -->
+  <script>
+    /* ========================================================================
+       A. SISTEM SUARA & MUSIK RETRO (WEB AUDIO API - TANPA URL EKSTERNAL)
+       ======================================================================== */
+    let audioCtx = null;
+    let isMusicPlaying = false;
+    let musicInterval = null;
+    let musicStep = 0;
+
+    function initAudio() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) {
+          audioCtx = new AudioContextClass();
+        }
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    // Efek suara mengambil Golden Ring ("Cling!")
+    function playRingSound() {
+      try {
+        initAudio();
+        if (!audioCtx) return;
+        const now = audioCtx.currentTime;
+        const osc1 = audioCtx.createOscillator();
+        const osc2 = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+
+        osc1.type = 'sine';
+        osc2.type = 'triangle';
+        // Nada B5 ke E6 khas cincin Sonic
+        osc1.frequency.setValueAtTime(987.77, now);
+        osc1.frequency.setValueAtTime(1318.51, now + 0.08);
+        osc2.frequency.setValueAtTime(1975.53, now);
+        osc2.frequency.setValueAtTime(2637.02, now + 0.08);
+
+        gain.gain.setValueAtTime(0.18, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+
+        osc1.connect(gain);
+        osc2.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        osc1.start(now);
+        osc2.start(now);
+        osc1.stop(now + 0.45);
+        osc2.stop(now + 0.45);
+      } catch (e) {}
+    }
+
+    // Efek suara jawaban salah
+    function playWrongSound() {
+      try {
+        initAudio();
+        if (!audioCtx) return;
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(220, now);
+        osc.frequency.linearRampToValueAtTime(130, now + 0.32);
+
+        gain.gain.setValueAtTime(0.16, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.35);
+      } catch (e) {}
+    }
+
+    // Efek suara dash / lompat navigasi
+    function playDashSound() {
+      try {
+        initAudio();
+        if (!audioCtx) return;
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'square';
+        osc.frequency.setValueAtTime(300, now);
+        osc.frequency.exponentialRampToValueAtTime(750, now + 0.16);
+
+        gain.gain.setValueAtTime(0.07, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.18);
+      } catch (e) {}
+    }
+
+    // Musik Latar Chiptune Petualangan Ceria
+    const melodyNotes = [
+      523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880.00, 698.46,
+      523.25, 659.25, 783.99, 1046.50, 987.77, 783.99, 659.25, 587.33
+    ];
+
+    function toggleMusic() {
+      const btn = document.getElementById('btnMusicToggle');
+      if (isMusicPlaying) {
+        isMusicPlaying = false;
+        clearInterval(musicInterval);
+        btn.textContent = '🔇 Musik OFF';
+        btn.classList.remove('active-music');
+      } else {
+        initAudio();
+        isMusicPlaying = true;
+        btn.textContent = '🔊 Musik ON';
+        btn.classList.add('active-music');
+        musicInterval = setInterval(() => {
+          if (!isMusicPlaying || !audioCtx) return;
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(melodyNotes[musicStep % melodyNotes.length], now);
+          gain.gain.setValueAtTime(0.045, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.23);
+          musicStep++;
+        }, 260);
+      }
+    }
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {
+          showInfoModal('Mode Layar Penuh', 'Browser membatasi mode layar penuh otomatis pada tampilan tersemat. Kamu tetap bisa memaksimalkan jendela browser secara manual.');
+        });
+      } else {
+        document.exitFullscreen().catch(() => {});
+      }
+    }
+
+    /* ========================================================================
+       B. DATA KONTEN PEMBELAJARAN (4 ZONA, 5 CONTOH, 10 PG, 3 ESSAY, 7 REFLEKSI)
+       ======================================================================== */
+    const ZONES_DATA = {
+      1: {
+        id: 1,
+        stage: 'STAGE 1',
+        title: 'ZONE 1 – GREEN HILL ZONE',
+        subtitle: 'Fondasi Peluang: Ruang Sampel, Titik Sampel, Kejadian & Rumus Dasar',
+        headerBg: 'linear-gradient(135deg, #15803D 0%, #22C55E 100%)',
+        html: `
+          <div class="materi-block">
+            <h3>🌴 1. Pengertian Peluang (Probabilitas)</h3>
+            <p>Dalam kehidupan sehari-hari, kita sering menjumpai peristiwa yang hasilnya tidak dapat dipastikan sebelum percobaan dilakukan, misalnya melempar koin atau dadu. <strong>Peluang (probabilitas)</strong> adalah ukuran numerik yang menyatakan seberapa besar kemungkinan terjadinya suatu kejadian pada sebuah percobaan acak. Nilai peluang selalu berada di antara <strong>0 sampai 1</strong> ($0 \\le P(A) \\le 1$).</p>
+            <ul>
+              <li>Jika $P(A) = 0$, kejadian $A$ mustahil terjadi (kemustahilan).</li>
+              <li>Jika $P(A) = 1$, kejadian $A$ pasti terjadi (kepastian).</li>
+            </ul>
+          </div>
+
+          <div class="materi-block">
+            <h3>🎲 2. Ruang Sampel ($S$), Titik Sampel, dan Kejadian ($A$)</h3>
+            <ul>
+              <li><strong>Ruang Sampel ($S$):</strong> Himpunan dari semua hasil yang mungkin terjadi pada suatu percobaan acak. Banyaknya anggota ruang sampel ditulis $n(S)$.</li>
+              <li><strong>Titik Sampel:</strong> Setiap anggota tunggal yang terdapat di dalam ruang sampel $S$.</li>
+              <li><strong>Kejadian ($A$):</strong> Himpunan bagian dari ruang sampel $S$ yang memiliki karakteristik tertentu yang diamati. Banyaknya anggota kejadian $A$ ditulis $n(A)$.</li>
+            </ul>
+          </div>
+
+          <div class="materi-block">
+            <h3>📐 3. Rumus Peluang Suatu Kejadian</h3>
+            <div class="math-box">
+              <div class="formula-display">
+                <span>P(A) = </span>
+                <span class="frac"><span>n(A)</span><span>n(S)</span></span>
+              </div>
+              <p><strong>Keterangan Simbol:</strong></p>
+              <ul>
+                <li>$P(A)$ = Peluang terjadinya kejadian $A$</li>
+                <li>$n(A)$ = Banyaknya titik sampel yang merupakan anggota kejadian $A$</li>
+                <li>$n(S)$ = Banyaknya seluruh titik sampel pada ruang sampel $S$</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="materi-block" style="background:#F0FDF4; border-color:#86EFAC;">
+            <h3>⚡ Contoh Penerapan Green Hill Zone</h3>
+            <p><strong>Soal:</strong> Sonic melempar sebuah dadu bersisi enam secara acak. Tentukan peluang munculnya mata dadu bilangan prima!</p>
+            <p style="margin-top:8px;"><strong>Penyelesaian:</strong></p>
+            <ul>
+              <li>Ruang sampel pelemparan 1 dadu: $S = \\{1, 2, 3, 4, 5, 6\\} \\Rightarrow n(S) = 6$.</li>
+              <li>Kejadian $A$ (mata dadu prima): $A = \\{2, 3, 5\\} \\Rightarrow n(A) = 3$.</li>
+              <li>Maka peluangnya: $P(A) = \\frac{n(A)}{n(S)} = \\frac{3}{6} = \\frac{1}{2} = 0,5$.</li>
+            </ul>
+          </div>
+        `
+      },
+      2: {
+        id: 2,
+        stage: 'STAGE 2',
+        title: 'ZONE 2 – CHEMICAL PLANT ZONE',
+        subtitle: 'Aturan Penjumlahan Peluang: Kejadian Saling Lepas & Tidak Saling Lepas',
+        headerBg: 'linear-gradient(135deg, #1D4ED8 0%, #06B6D4 100%)',
+        html: `
+          <div class="materi-block">
+            <h3>➕ 1. Konsep Aturan Penjumlahan Peluang</h3>
+            <p>Aturan penjumlahan digunakan ketika kita mencari peluang terjadinya <strong>kejadian $A$ ATAU kejadian $B$</strong>, yang dinotasikan sebagai gabungan himpunan $P(A \\cup B)$. Kata kunci soal aturan penjumlahan adalah kata hubung <strong>"atau"</strong>.</p>
+          </div>
+
+          <div class="materi-block">
+            <h3>🚫 2. Kejadian Saling Lepas (Mutually Exclusive)</h3>
+            <p>Dua kejadian $A$ dan $B$ disebut <strong>saling lepas</strong> apabila kedua kejadian tersebut <strong>tidak mungkin terjadi secara bersamaan</strong> pada satu kali percobaan. Artinya, irisan keduanya kosong ($A \\cap B = \\emptyset$ sehingga $P(A \\cap B) = 0$).</p>
+            <div class="math-box">
+              <div class="formula-display">
+                <span>P(A ∪ B) = P(A) + P(B)</span>
+              </div>
+              <p><strong>Keterangan Simbol:</strong></p>
+              <ul>
+                <li>$P(A \\cup B)$ = Peluang terjadinya kejadian $A$ atau kejadian $B$</li>
+                <li>$P(A)$ = Peluang terjadinya kejadian $A$</li>
+                <li>$P(B)$ = Peluang terjadinya kejadian $B$</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="materi-block">
+            <h3>🔗 3. Kejadian Tidak Saling Lepas</h3>
+            <p>Dua kejadian $A$ dan $B$ disebut <strong>tidak saling lepas</strong> apabila kedua kejadian tersebut <strong>dapat terjadi secara bersamaan</strong> pada satu kali percobaan. Artinya, terdapat elemen persekutuan atau irisan ($A \\cap B \\neq \\emptyset$). Agar irisan tidak terhitung dua kali, maka harus dikurangkan dengan $P(A \\cap B)$.</p>
+            <div class="math-box">
+              <div class="formula-display">
+                <span>P(A ∪ B) = P(A) + P(B) − P(A ∩ B)</span>
+              </div>
+              <p><strong>Keterangan Simbol:</strong></p>
+              <ul>
+                <li>$P(A \\cup B)$ = Peluang kejadian $A$ atau $B$</li>
+                <li>$P(A \\cap B)$ = Peluang kejadian $A$ dan $B$ terjadi bersamaan (irisan)</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="materi-block">
+            <h3>📊 4. Perbedaan Saling Lepas vs Tidak Saling Lepas</h3>
+            <table class="comparison-table">
+              <thead>
+                <tr>
+                  <th>Aspek Pembanding</th>
+                  <th>Kejadian Saling Lepas</th>
+                  <th>Kejadian Tidak Saling Lepas</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Kemungkinan Terjadi Bersamaan</strong></td>
+                  <td>Tidak mungkin terjadi bersamaan</td>
+                  <td>Bisa terjadi secara bersamaan</td>
+                </tr>
+                <tr>
+                  <td><strong>Irisan ($A \\cap B$)</strong></td>
+                  <td>$A \\cap B = \\emptyset$ (Kosong)</td>
+                  <td>$A \\cap B \\neq \\emptyset$ (Ada anggota sama)</td>
+                </tr>
+                <tr>
+                  <td><strong>Rumus Peluang</strong></td>
+                  <td>$P(A \\cup B) = P(A) + P(B)$</td>
+                  <td>$P(A \\cup B) = P(A) + P(B) - P(A \\cap B)$</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="materi-block" style="background:#EFF6FF; border-color:#93C5FD;">
+            <h3>🧪 Contoh Langkah demi Langkah (Chemical Plant)</h3>
+            <p><strong>Soal:</strong> Dari seperangkat kartu bridge (52 kartu), diambil 1 kartu secara acak. Hitung peluang terambil kartu <strong>King</strong> atau kartu berwarna <strong>Merah</strong>!</p>
+            <ul style="margin-top:8px;">
+              <li><strong>Langkah 1:</strong> Tentukan $n(S) = 52$.</li>
+              <li><strong>Langkah 2:</strong> Misal $A$ = kartu King $\\Rightarrow n(A) = 4 \\Rightarrow P(A) = \\frac{4}{52}$.</li>
+              <li><strong>Langkah 3:</strong> Misal $B$ = kartu Merah $\\Rightarrow n(B) = 26 \\Rightarrow P(B) = \\frac{26}{52}$.</li>
+              <li><strong>Langkah 4:</strong> Cek irisan $A \\cap B$ = kartu King berwarna Merah (King Hati & King Wajik) $\\Rightarrow n(A \\cap B) = 2 \\Rightarrow P(A \\cap B) = \\frac{2}{52}$. Karena ada irisan, maka <strong>tidak saling lepas</strong>.</li>
+              <li><strong>Langkah 5:</strong> $P(A \\cup B) = \\frac{4}{52} + \\frac{26}{52} - \\frac{2}{52} = \\frac{28}{52} = \\frac{7}{13}$.</li>
+            </ul>
+          </div>
+        `
+      },
+      3: {
+        id: 3,
+        stage: 'STAGE 3',
+        title: 'ZONE 3 – STARDUST SPEEDWAY',
+        subtitle: 'Aturan Perkalian Peluang: Kejadian Saling Bebas & Kejadian Bersyarat',
+        headerBg: 'linear-gradient(135deg, #6D28D9 0%, #EC4899 100%)',
+        html: `
+          <div class="materi-block">
+            <h3>✖️ 1. Aturan Perkalian Peluang</h3>
+            <p>Aturan perkalian digunakan untuk menentukan peluang terjadinya <strong>kejadian $A$ DAN kejadian $B$</strong> secara berurutan atau serentak, yang dilambangkan dengan irisan $P(A \\cap B)$. Kata kunci utamanya adalah <strong>"dan"</strong>.</p>
+          </div>
+
+          <div class="materi-block">
+            <h3>🕊️ 2. Kejadian Saling Bebas (Independent Events)</h3>
+            <p>Dua kejadian $A$ dan $B$ disebut <strong>saling bebas</strong> apabila terjadinya kejadian $A$ <strong>tidak memengaruhi</strong> peluang terjadinya kejadian $B$, dan sebaliknya (misalnya: melempar dua dadu berbeda, atau pengambilan bola <strong>dengan pengembalian</strong>).</p>
+            <div class="math-box">
+              <div class="formula-display">
+                <span>P(A ∩ B) = P(A) × P(B)</span>
+              </div>
+              <p><strong>Keterangan Simbol:</strong></p>
+              <ul>
+                <li>$P(A \\cap B)$ = Peluang kejadian $A$ dan kejadian $B$ terjadi</li>
+                <li>$P(A)$ = Peluang kejadian pertama ($A$)</li>
+                <li>$P(B)$ = Peluang kejadian kedua ($B$) tanpa terpengaruh $A$</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="materi-block">
+            <h3>🎯 3. Kejadian Bersyarat (Conditional Probability)</h3>
+            <p>Kejadian bersyarat adalah peluang terjadinya kejadian $A$ dengan syarat kejadian $B$ telah terjadi lebih dahulu, ditulis $P(A|B)$ (dibaca: <em>peluang $A$ dengan syarat $B$</em>). Contoh khasnya adalah pengambilan objek <strong>tanpa pengembalian</strong> karena jumlah ruang sampel berkurang.</p>
+            <div class="math-box">
+              <div class="formula-display">
+                <span>P(A | B) = </span>
+                <span class="frac"><span>P(A ∩ B)</span><span>P(B)</span></span>
+                <span> &nbsp; dengan P(B) &gt; 0</span>
+              </div>
+              <p><strong>Hubungan Peluang Bersyarat dengan Aturan Perkalian:</strong></p>
+              <div class="formula-display" style="margin-top:8px;">
+                <span>P(A ∩ B) = P(B) × P(A | B) &nbsp; atau &nbsp; P(A ∩ B) = P(A) × P(B | A)</span>
+              </div>
+              <ul>
+                <li>$P(A|B)$ = Peluang kejadian $A$ terjadi setelah kejadian $B$ terjadi</li>
+                <li>$P(B|A)$ = Peluang kejadian $B$ terjadi setelah kejadian $A$ terjadi</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="materi-block" style="background:#FAF5FF; border-color:#D8B4FE;">
+            <h3>🚀 Contoh Soal Stardust Speedway</h3>
+            <p><strong>Soal:</strong> Di dalam sebuah kotak terdapat 5 Golden Ring dan 3 Silver Ring. Tails mengambil 2 ring satu per satu <strong>tanpa pengembalian</strong>. Berapa peluang terambil keduanya Golden Ring?</p>
+            <ul style="margin-top:8px;">
+              <li><strong>Pengambilan 1 ($A$):</strong> Total 8 ring, Golden Ring ada 5 $\\Rightarrow P(A) = \\frac{5}{8}$.</li>
+              <li><strong>Pengambilan 2 ($B|A$):</strong> Karena tanpa pengembalian, tersisa 4 Golden Ring dari total 7 ring $\\Rightarrow P(B|A) = \\frac{4}{7}$.</li>
+              <li><strong>Peluang Gabungan (Aturan Perkalian Bersyarat):</strong> $P(A \\cap B) = P(A) \\times P(B|A) = \\frac{5}{8} \\times \\frac{4}{7} = \\frac{20}{56} = \\frac{5}{14}$.</li>
+            </ul>
+          </div>
+        `
+      },
+      4: {
+        id: 4,
+        stage: 'STAGE 4',
+        title: 'ZONE 4 – MYSTIC CAVE',
+        subtitle: 'Sintesis Konsep: Perbandingan Lengkap, Rangkuman Rumus & Aplikasi Nyata',
+        headerBg: 'linear-gradient(135deg, #B45309 0%, #D97706 100%)',
+        html: `
+          <div class="materi-block">
+            <h3>⚖️ 1. Perbandingan Lengkap 4 Jenis Hubungan Kejadian</h3>
+            <table class="comparison-table">
+              <thead>
+                <tr>
+                  <th>Jenis Kejadian</th>
+                  <th>Ciri Utama & Kata Kunci</th>
+                  <th>Rumus Utama</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Saling Lepas</strong></td>
+                  <td>Kata hubung <strong>"ATAU"</strong>, tidak ada irisan ($A \\cap B = \\emptyset$).</td>
+                  <td>$P(A \\cup B) = P(A) + P(B)$</td>
+                </tr>
+                <tr>
+                  <td><strong>Tidak Saling Lepas</strong></td>
+                  <td>Kata hubung <strong>"ATAU"</strong>, memiliki irisan ($A \\cap B \\neq \\emptyset$).</td>
+                  <td>$P(A \\cup B) = P(A) + P(B) - P(A \\cap B)$</td>
+                </tr>
+                <tr>
+                  <td><strong>Saling Bebas</strong></td>
+                  <td>Kata hubung <strong>"DAN"</strong>, kejadian pertama tidak memengaruhi kedua (misal: dengan pengembalian).</td>
+                  <td>$P(A \\cap B) = P(A) \\times P(B)$</td>
+                </tr>
+                <tr>
+                  <td><strong>Kejadian Bersyarat</strong></td>
+                  <td>Kata hubung <strong>"DAN"</strong> atau <strong>"JIKA DIKETAHUI"</strong>, kejadian pertama mengubah ruang sampel kedua (tanpa pengembalian).</td>
+                  <td>$P(A|B) = \\frac{P(A \\cap B)}{P(B)}$ <br> $P(A \\cap B) = P(A) \\times P(B|A)$</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="materi-block">
+            <h3>📜 2. Rangkuman Seluruh Rumus Peluang SMA</h3>
+            <div class="math-box">
+              <ul style="line-height:2;">
+                <li><strong>Peluang Kejadian $A$:</strong> $P(A) = \\frac{n(A)}{n(S)}$ dengan kisaran $0 \\le P(A) \\le 1$</li>
+                <li><strong>Peluang Komplemen (Bukan $A$):</strong> $P(A^c) = 1 - P(A)$</li>
+                <li><strong>Frekuensi Harapan:</strong> $F_h(A) = n \\times P(A)$ (dengan $n$ = banyak percobaan)</li>
+                <li><strong>Saling Lepas:</strong> $P(A \\cup B) = P(A) + P(B)$</li>
+                <li><strong>Tidak Saling Lepas:</strong> $P(A \\cup B) = P(A) + P(B) - P(A \\cap B)$</li>
+                <li><strong>Saling Bebas:</strong> $P(A \\cap B) = P(A) \\times P(B)$</li>
+                <li><strong>Peluang Bersyarat:</strong> $P(A|B) = \\frac{P(A \\cap B)}{P(B)}$</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="materi-block" style="background:#FFFBEB; border-color:#FCD34D;">
+            <h3>🌍 3. Penerapan Konsep Peluang dalam Kehidupan Sehari-hari</h3>
+            <ul>
+              <li><strong>Prakiraan Cuaca (BMKG):</strong> Memprediksi peluang hujan berdasarkan kondisi tekanan udara dan kelembapan (peluang bersyarat).</li>
+              <li><strong>Kontrol Kualitas Industri:</strong> Menghitung peluang terambilnya produk cacat saat inspeksi acak tanpa pengembalian.</li>
+              <li><strong>Bidang Kesehatan & Medis:</strong> Menentukan keakuratan tes diagnostik berdasarkan peluang bersyarat pasien positif terhadap gejala tertentu.</li>
+              <li><strong>Perencanaan Transportasi & Asuransi:</strong> Mengestimasi risiko keterlambatan atau kecelakaan untuk menentukan premi dan jadwal cadangan.</li>
+            </ul>
+          </div>
+        `
+      }
+    };
+
+    const EXAMPLES_DATA = [
+      {
+        id: 1,
+        category: '1. Peluang Suatu Kejadian',
+        question: 'Dalam sebuah kantong terdapat 6 kelereng biru, 5 kelereng merah, dan 4 kelereng kuning. Sonic mengambil 1 kelereng secara acak dari kantong tersebut. Tentukan peluang terambilnya kelereng berwarna biru!',
+        diketahui: 'Banyak kelereng biru $n(B) = 6$, kelereng merah $= 5$, kelereng kuning $= 4$. Total seluruh kelereng dalam kantong adalah $n(S) = 6 + 5 + 4 = 15$.',
+        ditanya: 'Peluang terambilnya 1 kelereng berwarna biru, yaitu $P(B)$.',
+        penyelesaian: 'Menggunakan rumus peluang dasar: $P(B) = \\frac{n(B)}{n(S)} = \\frac{6}{15}$. Sederhanakan pembilang dan penyebut dengan membagi 3: $P(B) = \\frac{6 \\div 3}{15 \\div 3} = \\frac{2}{5} = 0,4$.',
+        kesimpulan: 'Jadi, peluang terambilnya kelereng berwarna biru adalah $\\frac{2}{5}$ atau $0,4$.'
+      },
+      {
+        id: 2,
+        category: '2. Kejadian Saling Lepas',
+        question: 'Dua buah dadu homogen dilemparkan secara bersamaan satu kali. Tentukan peluang munculnya jumlah kedua mata dadu sama dengan 4 atau jumlah kedua mata dadu sama dengan 10!',
+        diketahui: 'Pelemparan 2 dadu memiliki banyak ruang sampel $n(S) = 6 \\times 6 = 36$.<br>• Kejadian $A$ (jumlah mata dadu 4) $= \\{(1,3), (2,2), (3,1)\\} \\Rightarrow n(A) = 3$.<br>• Kejadian $B$ (jumlah mata dadu 10) $= \\{(4,6), (5,5), (6,4)\\} \\Rightarrow n(B) = 3$.<br>• Karena jumlah dadu tidak mungkin 4 sekaligus 10, maka $A \\cap B = \\emptyset$ (saling lepas).',
+        ditanya: 'Peluang muncul jumlah mata dadu 4 atau 10, yaitu $P(A \\cup B)$.',
+        penyelesaian: 'Karena saling lepas, berlaku $P(A \\cup B) = P(A) + P(B) = \\frac{3}{36} + \\frac{3}{36} = \\frac{6}{36} = \\frac{1}{6}$.',
+        kesimpulan: 'Jadi, peluang munculnya jumlah kedua mata dadu 4 atau 10 adalah $\\frac{1}{6}$.'
+      },
+      {
+        id: 3,
+        category: '3. Kejadian Tidak Saling Lepas',
+        question: 'Dari satu set kartu bridge (52 kartu tanpa Joker), diambil satu kartu secara acak. Hitunglah peluang terambilnya kartu As atau kartu Sekop (Spade)!',
+        diketahui: 'Total kartu $n(S) = 52$.<br>• Kejadian $A$ (kartu As): ada 4 kartu As $\\Rightarrow n(A) = 4 \\Rightarrow P(A) = \\frac{4}{52}$.<br>• Kejadian $B$ (kartu Sekop): ada 13 kartu Sekop $\\Rightarrow n(B) = 13 \\Rightarrow P(B) = \\frac{13}{52}$.<br>• Irisan $A \\cap B$ (kartu As Sekop): ada 1 kartu $\\Rightarrow n(A \\cap B) = 1 \\Rightarrow P(A \\cap B) = \\frac{1}{52}$.',
+        ditanya: 'Peluang terambil kartu As atau kartu Sekop, yaitu $P(A \\cup B)$.',
+        penyelesaian: 'Karena terdapat irisan (As Sekop), gunakan rumus tidak saling lepas:<br>$P(A \\cup B) = P(A) + P(B) - P(A \\cap B) = \\frac{4}{52} + \\frac{13}{52} - \\frac{1}{52} = \\frac{16}{52} = \\frac{4}{13}$.',
+        kesimpulan: 'Jadi, peluang terambilnya kartu As atau kartu Sekop adalah $\\frac{4}{13}$.'
+      },
+      {
+        id: 4,
+        category: '4. Kejadian Saling Bebas',
+        question: 'Peluang Sonic berhasil melewati rintangan Chemical Plant adalah $0,8$, sedangkan peluang Tails berhasil melewati rintangan yang sama adalah $0,75$. Jika keberhasilan keduanya tidak saling memengaruhi, tentukan peluang Sonic dan Tails keduanya berhasil melewati rintangan tersebut!',
+        diketahui: 'Misalkan $S$ = kejadian Sonic berhasil dengan $P(S) = 0,8 = \\frac{4}{5}$, dan $T$ = kejadian Tails berhasil dengan $P(T) = 0,75 = \\frac{3}{4}$. Keduanya merupakan kejadian saling bebas.',
+        ditanya: 'Peluang Sonic dan Tails keduanya berhasil, yaitu $P(S \\cap T)$.',
+        penyelesaian: 'Karena saling bebas, gunakan aturan perkalian:<br>$P(S \\cap T) = P(S) \\times P(T) = 0,8 \\times 0,75 = 0,60$ (atau $\\frac{4}{5} \\times \\frac{3}{4} = \\frac{3}{5}$).',
+        kesimpulan: 'Jadi, peluang Sonic dan Tails keduanya berhasil melewati rintangan adalah $0,6$ atau $\\frac{3}{5}$.'
+      },
+      {
+        id: 5,
+        category: '5. Kejadian Bersyarat',
+        question: 'Sebuah kotak berisi 6 bola merah dan 4 bola putih. Knuckles mengambil 2 bola satu per satu secara acak tanpa pengembalian. Tentukan peluang terambilnya bola pertama berwarna merah dan bola kedua berwarna putih!',
+        diketahui: 'Awalnya terdapat $6 + 4 = 10$ bola.<br>• Kejadian $A$ (bola pertama merah): $P(A) = \\frac{6}{10}$.<br>• Setelah 1 bola merah diambil tanpa pengembalian, tersisa 9 bola (5 merah dan 4 putih).<br>• Kejadian $B|A$ (bola kedua putih setelah pertama merah): $P(B|A) = \\frac{4}{9}$.',
+        ditanya: 'Peluang bola pertama merah dan bola kedua putih, yaitu $P(A \\cap B)$.',
+        penyelesaian: 'Gunakan aturan perkalian kejadian bersyarat:<br>$P(A \\cap B) = P(A) \\times P(B|A) = \\frac{6}{10} \\times \\frac{4}{9} = \\frac{24}{90} = \\frac{4}{15}$.',
+        kesimpulan: 'Jadi, peluang terambilnya bola pertama merah dan bola kedua putih adalah $\\frac{4}{15}$.'
+      }
+    ];
+
+    /* 10 SOAL PILIHAN GANDA SMA (TERVERIFIKASI 100% AKURAT) */
+    const QUIZ_QUESTIONS = [
+      {
+        id: 1,
+        topic: 'Ruang Sampel & Peluang Dasar',
+        question: 'Tiga buah uang logam homogen dilemparkan secara bersamaan satu kali. Peluang munculnya paling sedikit dua sisi gambar adalah ....',
+        options: ['1/8', '3/8', '1/2', '5/8', '3/4'],
+        correctIndex: 2, // 4/8 = 1/2
+        explanation: 'Ruang sampel 3 koin memiliki $n(S) = 2^3 = 8$, yaitu {AAA, AAG, AGA, GAA, AGG, GAG, GGA, GGG}. Kejadian paling sedikit 2 gambar (2 gambar atau 3 gambar) = {AGG, GAG, GGA, GGG} sehingga $n(A) = 4$. Maka $P(A) = \\frac{4}{8} = \\frac{1}{2}$ (Opsi C).'
+      },
+      {
+        id: 2,
+        topic: 'Peluang Kejadian Dasar',
+        question: 'Dalam sebuah kotak terdapat 7 bola hijau, 5 bola biru, dan 3 bola merah. Jika diambil 1 bola secara acak, peluang terambil bola yang BUKAN berwarna merah adalah ....',
+        options: ['1/5', '1/3', '7/15', '4/5', '14/15'],
+        correctIndex: 3, // 12/15 = 4/5
+        explanation: 'Total bola $n(S) = 7 + 5 + 3 = 15$. Banyak bola bukan merah (hijau atau biru) $= 7 + 5 = 12$. Maka $P(\\text{bukan merah}) = \\frac{12}{15} = \\frac{4}{5}$ (Opsi D).'
+      },
+      {
+        id: 3,
+        topic: 'Kejadian Saling Lepas',
+        question: 'Dua buah dadu bersisi enam dilemparkan bersama-sama satu kali. Peluang munculnya jumlah kedua mata dadu sama dengan 5 atau 9 adalah ....',
+        options: ['1/9', '2/9', '1/4', '5/18', '1/3'],
+        correctIndex: 1, // (4+4)/36 = 8/36 = 2/9
+        explanation: '$n(S) = 36$. Jumlah 5: {(1,4),(2,3),(3,2),(4,1)} $\\Rightarrow n(A)=4$. Jumlah 9: {(3,6),(4,5),(5,4),(6,3)} $\\Rightarrow n(B)=4$. Karena saling lepas, $P(A \\cup B) = \\frac{4}{36} + \\frac{4}{36} = \\frac{8}{36} = \\frac{2}{9}$ (Opsi B).'
+      },
+      {
+        id: 4,
+        topic: 'Kejadian Tidak Saling Lepas',
+        question: 'Dari seperangkat kartu bridge (52 kartu), diambil satu kartu secara acak. Peluang terambilnya kartu Queen atau kartu bergambar Hati (Heart) adalah ....',
+        options: ['4/13', '17/52', '9/26', '5/13', '1/2'],
+        correctIndex: 0, // (4 + 13 - 1)/52 = 16/52 = 4/13
+        explanation: '$n(S) = 52$. Kartu Queen $n(Q) = 4$, kartu Hati $n(H) = 13$, dan irisan Queen Hati $n(Q \\cap H) = 1$. Maka $P(Q \\cup H) = \\frac{4}{52} + \\frac{13}{52} - \\frac{1}{52} = \\frac{16}{52} = \\frac{4}{13}$ (Opsi A).'
+      },
+      {
+        id: 5,
+        topic: 'Kejadian Tidak Saling Lepas',
+        question: 'Sebuah dadu bersisi enam dilempar sekali. Peluang munculnya mata dadu bilangan genap atau mata dadu faktor dari 6 adalah ....',
+        options: ['1/3', '1/2', '2/3', '5/6', '1'],
+        correctIndex: 3, // Genap={2,4,6}, Faktor 6={1,2,3,6} -> Gabungan={1,2,3,4,6} -> 5/6
+        explanation: '$S = \\{1,2,3,4,5,6\\}$. Kejadian genap $A = \\{2,4,6\\}$ ($n=3$), faktor dari 6 $B = \\{1,2,3,6\\}$ ($n=4$), irisan $A \\cap B = \\{2,6\\}$ ($n=2$). Maka $P(A \\cup B) = \\frac{3}{6} + \\frac{4}{6} - \\frac{2}{6} = \\frac{5}{6}$ (Opsi D).'
+      },
+      {
+        id: 6,
+        topic: 'Kejadian Saling Bebas',
+        question: 'Sonic melempar sebuah dadu dan sebuah koin secara bersamaan. Peluang munculnya mata dadu kelipatan 3 pada dadu dan sisi angka pada koin adalah ....',
+        options: ['1/12', '1/6', '1/4', '1/3', '1/2'],
+        correctIndex: 1, // (2/6) * (1/2) = 1/6
+        explanation: 'Kelipatan 3 pada dadu $= \\{3, 6\\} \\Rightarrow P(A) = \\frac{2}{6} = \\frac{1}{3}$. Sisi angka pada koin $\\Rightarrow P(B) = \\frac{1}{2}$. Karena saling bebas, $P(A \\cap B) = \\frac{1}{3} \\times \\frac{1}{2} = \\frac{1}{6}$ (Opsi B).'
+      },
+      {
+        id: 7,
+        topic: 'Kejadian Saling Bebas (Dengan Pengembalian)',
+        question: 'Dalam sebuah kotak terdapat 4 Golden Ring dan 6 Silver Ring. Amy mengambil 1 ring secara acak, mencatat warnanya, lalu mengembalikannya lagi ke kotak sebelum mengambil ring kedua. Peluang terambil keduanya Golden Ring adalah ....',
+        options: ['2/15', '4/25', '6/25', '2/5', '4/15'],
+        correctIndex: 1, // (4/10)*(4/10) = 16/100 = 4/25
+        explanation: 'Karena dilakukan dengan pengembalian, kedua pengambilan saling bebas. $P(G_1) = \\frac{4}{10} = \\frac{2}{5}$ dan $P(G_2) = \\frac{4}{10} = \\frac{2}{5}$. Maka $P(G_1 \\cap G_2) = \\frac{2}{5} \\times \\frac{2}{5} = \\frac{4}{25}$ (Opsi B).'
+      },
+      {
+        id: 8,
+        topic: 'Kejadian Bersyarat (Tanpa Pengembalian)',
+        question: 'Sebuah kantong berisi 5 kelereng merah dan 3 kelereng putih. Diambil 2 kelereng satu per satu tanpa pengembalian. Peluang terambil kedua kelereng berwarna merah adalah ....',
+        options: ['5/14', '25/64', '15/56', '5/8', '3/14'],
+        correctIndex: 0, // (5/8)*(4/7) = 20/56 = 5/14
+        explanation: 'Pengambilan pertama merah: $P(M_1) = \\frac{5}{8}$. Tanpa pengembalian tersisa 4 merah dari 7 kelereng: $P(M_2|M_1) = \\frac{4}{7}$. Jadi $P(M_1 \\cap M_2) = \\frac{5}{8} \\times \\frac{4}{7} = \\frac{20}{56} = \\frac{5}{14}$ (Opsi A).'
+      },
+      {
+        id: 9,
+        topic: 'Peluang Bersyarat (Rumus P(A|B))',
+        question: 'Diketahui dua kejadian $A$ dan $B$ dengan $P(B) = 0,4$ dan $P(A \\cap B) = 0,16$. Nilai peluang kejadian $A$ dengan syarat kejadian $B$ telah terjadi, yaitu $P(A|B)$, adalah ....',
+        options: ['0,064', '0,24', '0,40', '0,56', '0,64'],
+        correctIndex: 2, // 0.16 / 0.4 = 0.40
+        explanation: 'Berdasarkan rumus peluang bersyarat: $P(A|B) = \\frac{P(A \\cap B)}{P(B)} = \\frac{0,16}{0,4} = 0,40$ (Opsi C).'
+      },
+      {
+        id: 10,
+        topic: 'Aplikasi Kejadian Bersyarat',
+        question: 'Di kelas XII SMA terdapat 40 siswa. Sebanyak 25 siswa menyukai Matematika, 20 siswa menyukai Fisika, dan 10 siswa menyukai keduanya. Jika dipilih 1 siswa secara acak dan diketahui siswa tersebut menyukai Matematika, peluang ia juga menyukai Fisika adalah ....',
+        options: ['1/4', '2/5', '1/2', '5/8', '3/4'],
+        correctIndex: 1, // P(F|M) = 10/25 = 2/5
+        explanation: 'Misal $M$ = suka Matematika ($n(M)=25$) dan $F$ = suka Fisika ($n(F)=20$), irisan $n(F \\cap M) = 10$. Peluang suka Fisika dengan syarat suka Matematika adalah $P(F|M) = \\frac{n(F \\cap M)}{n(M)} = \\frac{10}{25} = \\frac{2}{5}$ (Opsi B).'
+      }
+    ];
+
+    /* 3 SOAL BOSS BATTLE ESSAY (TOTAL SKOR MAKSIMAL 100: 30 + 35 + 35) */
+    const BOSS_ESSAYS = [
+      {
+        id: 1,
+        maxScore: 30,
+        title: 'Serangan 1: Kejadian Saling Lepas & Tidak Saling Lepas (Bobot 30 Poin)',
+        question: 'Dr. Eggman mengunci gerbang benteng dengan kode dua buah dadu yang dilemparkan bersamaan satu kali. Gerbang akan terbuka jika muncul jumlah kedua mata dadu sama dengan 7 ATAU kedua mata dadu kembar (sama). Tentukan peluang gerbang benteng tersebut terbuka beserta langkah-langkahnya!',
+        keywords: [
+          { words: ['36', 'ruang sampel'], points: 6, label: 'Menentukan ruang sampel n(S) = 36' },
+          { words: ['6/36', '1/6', 'jumlah 7', '(1,6)'], points: 8, label: 'Menghitung peluang jumlah 7 = 6/36' },
+          { words: ['kembar', '(1,1)', '(2,2)'], points: 6, label: 'Mengidentifikasi 6 kejadian dadu kembar' },
+          { words: ['12/36', '1/3', '0,33'], points: 10, label: 'Menghitung hasil akhir 12/36 atau 1/3' }
+        ],
+        idealAnswer: `
+          <strong>Diketahui:</strong> Pelemparan 2 dadu memiliki $n(S) = 36$.<br>
+          • Kejadian $A$ (jumlah dadu 7) $= \\{(1,6), (2,5), (3,4), (4,3), (5,2), (6,1)\\} \\Rightarrow n(A) = 6 \\Rightarrow P(A) = \\frac{6}{36}$.<br>
+          • Kejadian $B$ (dadu kembar) $= \\{(1,1), (2,2), (3,3), (4,4), (5,5), (6,6)\\} \\Rightarrow n(B) = 6 \\Rightarrow P(B) = \\frac{6}{36}$.<br>
+          • Irisan $A \\cap B = \\emptyset$ (karena jumlah dadu kembar selalu genap, tidak pernah 7), sehingga keduanya <strong>saling lepas</strong>.<br>
+          <strong>Penyelesaian:</strong> $P(A \\cup B) = P(A) + P(B) = \\frac{6}{36} + \\frac{6}{36} = \\frac{12}{36} = \\frac{1}{3}$.<br>
+          <strong>Kesimpulan:</strong> Peluang gerbang benteng terbuka adalah $\\frac{1}{3}$.
+        `
+      },
+      {
+        id: 2,
+        maxScore: 35,
+        title: 'Serangan 2: Kejadian Saling Bebas (Bobot 35 Poin)',
+        question: 'Untuk menonaktifkan perisai laser Dr. Eggman, Sonic dan Knuckles harus menekan tombol di dua lokasi terpisah secara bersamaan. Peluang Sonic berhasil menekan tombol tepat waktu adalah $0,85$, sedangkan peluang Knuckles berhasil adalah $0,80$. Jika kedua kejadian saling bebas, hitunglah peluang perisai laser berhasil dinonaktifkan (keduanya berhasil)!',
+        keywords: [
+          { words: ['saling bebas', 'perkalian', 'kali'], points: 10, label: 'Mengidentifikasi aturan perkalian kejadian saling bebas' },
+          { words: ['0,85', '0.85', '85/100', '17/20'], points: 7, label: 'Menuliskan P(Sonic) = 0,85' },
+          { words: ['0,80', '0,8', '0.8', '4/5'], points: 7, label: 'Menuliskan P(Knuckles) = 0,80' },
+          { words: ['0,68', '0.68', '68%', '17/25'], points: 11, label: 'Menghitung hasil akhir 0,68 atau 17/25' }
+        ],
+        idealAnswer: `
+          <strong>Diketahui:</strong><br>
+          • Misal $S$ = kejadian Sonic berhasil, $P(S) = 0,85 = \\frac{17}{20}$.<br>
+          • Misal $K$ = kejadian Knuckles berhasil, $P(K) = 0,80 = \\frac{4}{5}$.<br>
+          • Kedua kejadian tidak saling memengaruhi (<strong>saling bebas</strong>).<br>
+          <strong>Penyelesaian:</strong><br>
+          $P(S \\cap K) = P(S) \\times P(K) = 0,85 \\times 0,80 = 0,68$ (atau dalam pecahan $\\frac{17}{20} \\times \\frac{4}{5} = \\frac{68}{100} = \\frac{17}{25}$).<br>
+          <strong>Kesimpulan:</strong> Peluang perisai laser berhasil dinonaktifkan adalah $0,68$ atau $68\\%$.
+        `
+      },
+      {
+        id: 3,
+        maxScore: 35,
+        title: 'Serangan 3: Kejadian Bersyarat Tanpa Pengembalian (Bobot 35 Poin)',
+        question: 'Di dalam kapsul energi Eggman terdapat 6 Chaos Emerald asli dan 4 batu tiruan. Tails mengambil 2 batu secara acak satu per satu TANPA pengembalian. Tentukan peluang Tails mendapatkan 2 Chaos Emerald asli berturut-turut!',
+        keywords: [
+          { words: ['bersyarat', 'tanpa pengembalian'], points: 8, label: 'Mengidentifikasi kejadian bersyarat (tanpa pengembalian)' },
+          { words: ['6/10', '3/5'], points: 8, label: 'Peluang pengambilan pertama = 6/10' },
+          { words: ['5/9'], points: 9, label: 'Peluang pengambilan kedua bersyarat = 5/9' },
+          { words: ['30/90', '1/3', '0,33'], points: 10, label: 'Hasil akhir 30/90 atau 1/3' }
+        ],
+        idealAnswer: `
+          <strong>Diketahui:</strong> Total awal $= 6 + 4 = 10$ batu.<br>
+          • Pengambilan 1 asli ($A$): $P(A) = \\frac{6}{10} = \\frac{3}{5}$.<br>
+          • Karena tanpa pengembalian, tersisa 5 Chaos Emerald asli dari total 9 batu.<br>
+          • Pengambilan 2 asli dengan syarat pertama asli ($B|A$): $P(B|A) = \\frac{5}{9}$.<br>
+          <strong>Penyelesaian:</strong><br>
+          $P(A \\cap B) = P(A) \\times P(B|A) = \\frac{6}{10} \\times \\frac{5}{9} = \\frac{30}{90} = \\frac{1}{3}$.<br>
+          <strong>Kesimpulan:</strong> Peluang Tails mendapatkan 2 Chaos Emerald asli berturut-turut adalah $\\frac{1}{3}$.
+        `
+      }
+    ];
+
+    const REFLECTION_QUESTIONS = [
+      '1. Apakah kamu memahami pengertian peluang, ruang sampel, dan titik sampel?',
+      '2. Apakah kamu dapat membedakan kejadian saling lepas dan kejadian tidak saling lepas?',
+      '3. Apakah kamu dapat membedakan kejadian saling bebas dan kejadian bersyarat?',
+      '4. Materi atau zona mana yang menurutmu paling mudah dipahami?',
+      '5. Materi atau zona mana yang menurutmu masih sulit dipahami?',
+      '6. Apakah tema petualangan Sonic membuat pembelajaran Matematika lebih menarik?',
+      '7. Apakah kamu sudah memahami penerapan konsep peluang dalam kehidupan sehari-hari?'
+    ];
+
+    /* ========================================================================
+       C. MANAJEMEN STATE & LOCALSTORAGE
+       ======================================================================== */
+    const STORAGE_KEY = 'sonic_probability_mpi_v1';
+
+    const defaultState = {
+      studentName: 'Pemain Sonic',
+      rings: 0,
+      completedZones: [], // [1, 2, 3, 4]
+      quizAnswers: Array(10).fill(null), // indeks opsi yang dipilih
+      quizChecked: Array(10).fill(false), // apakah sudah diperiksa
+      quizRingAwarded: Array(10).fill(false), // mencegah klaim ring ganda
+      currentQuizIdx: 0,
+      essayAnswers: ['', '', ''],
+      essayScores: [0, 0, 0],
+      essaySubmitted: [false, false, false],
+      reflectionRatings: Array(7).fill(''),
+      reflectionText: '',
+      reflectionSaved: false
+    };
+
+    let appState = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(defaultState));
+        const parsed = JSON.parse(raw);
+        return { ...JSON.parse(JSON.stringify(defaultState)), ...parsed };
+      } catch (e) {
+        return JSON.parse(JSON.stringify(defaultState));
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {}
+      updateHUD();
+    }
+
+    /* ========================================================================
+       D. NAVIGASI HALAMAN & ANIMASI SONIC DASH
+       ======================================================================== */
+    function navigateTo(pageId, skipAnimation = false) {
+      playDashSound();
+
+      if (!skipAnimation) {
+        const overlay = document.getElementById('sonicTransition');
+        overlay.classList.remove('running');
+        void overlay.offsetWidth; // trigger reflow
+        overlay.classList.add('running');
+        setTimeout(() => {
+          overlay.classList.remove('running');
+        }, 680);
+      }
+
+      document.querySelectorAll('.page-section').forEach(sec => sec.classList.remove('active'));
+      const target = document.getElementById('page-' + pageId);
+      if (target) target.classList.add('active');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.page === pageId);
+      });
+
+      if (pageId === 'materi') {
+        backToZoneMap();
+      } else if (pageId === 'hasil') {
+        renderResultsPage();
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function awardRings(amount, labelText) {
+      if (amount <= 0) return;
+      appState.rings += amount;
+      saveState();
+      playRingSound();
+
+      const pill = document.getElementById('hudRingPill');
+      pill.classList.remove('ring-bounce');
+      void pill.offsetWidth;
+      pill.classList.add('ring-bounce');
+
+      const toast = document.createElement('div');
+      toast.className = 'floating-ring-toast';
+      toast.innerHTML = `<span>🪙</span> <span>+${amount} Golden Rings! (${labelText})</span>`;
+      document.body.appendChild(toast);
+      setTimeout(() => toast.remove(), 2450);
+    }
+
+    function updateHUD() {
+      document.getElementById('hudPlayerName').textContent = appState.studentName || 'Pemain Sonic';
+      document.getElementById('hudRingsCount').textContent = appState.rings;
+
+      // Hitung persentase progres belajar:
+      // 4 Zona (20%) + 10 PG diperiksa (50%) + 3 Essay dikirim (20%) + Refleksi (10%) = 100%
+      const zPct = (appState.completedZones.length / 4) * 20;
+      const pgDone = appState.quizChecked.filter(Boolean).length;
+      const pgPct = (pgDone / 10) * 50;
+      const esDone = appState.essaySubmitted.filter(Boolean).length;
+      const esPct = (esDone / 3) * 20;
+      const refPct = appState.reflectionSaved ? 10 : 0;
+
+      const totalPct = Math.round(zPct + pgPct + esPct + refPct);
+      document.getElementById('hudProgressFill').style.width = totalPct + '%';
+      document.getElementById('hudProgressText').textContent = totalPct + '%';
+
+      // Update status badge di Peta Zona
+      [1, 2, 3, 4].forEach(zId => {
+        const badge = document.getElementById('zoneBadge' + zId);
+        if (badge) {
+          if (appState.completedZones.includes(zId)) {
+            badge.textContent = '✅ Selesai';
+            badge.style.background = '#15803D';
+          } else {
+            badge.textContent = 'Belum Selesai';
+            badge.style.background = 'rgba(0,0,0,0.45)';
+          }
+        }
+      });
+    }
+
+    function saveStudentName() {
+      const inp = document.getElementById('inputStudentName');
+      const val = inp.value.trim();
+      if (!val) {
+        showInfoModal('Nama Masih Kosong', 'Silakan ketik nama lengkapmu terlebih dahulu sebelum menyimpan.');
+        return;
+      }
+      appState.studentName = val;
+      saveState();
+      playRingSound();
+      showInfoModal('Nama Tersimpan!', `Selamat berpetualang, <strong>${escapeHtml(val)}</strong>! Namamu akan tampil pada dashboard dan sertifikat hasil akhir.`);
+    }
+
+    /* ========================================================================
+       E. LOGIKA MATERI 4 ZONA
+       ======================================================================== */
+    function openZone(zoneId) {
+      playDashSound();
+      const zone = ZONES_DATA[zoneId];
+      if (!zone) return;
+
+      document.getElementById('zoneMapView').style.display = 'none';
+      const detailView = document.getElementById('zoneDetailView');
+      detailView.style.display = 'block';
+
+      const isCompleted = appState.completedZones.includes(zoneId);
+      const prevBtn = zoneId > 1
+        ? `<button type="button" class="btn-arcade btn-secondary" onclick="openZone(${zoneId - 1})">⬅️ Zona Sebelumnya</button>`
+        : `<span></span>`;
+      const nextBtn = zoneId < 4
+        ? `<button type="button" class="btn-arcade btn-primary" onclick="openZone(${zoneId + 1})">Zona Selanjutnya ➡️</button>`
+        : `<button type="button" class="btn-arcade btn-gold" onclick="navigateTo('contoh')">💡 Lanjut ke Contoh Soal ➡️</button>`;
+
+      document.getElementById('zoneDetailContent').innerHTML = `
+        <div class="zone-detail-header" style="background:${zone.headerBg};">
+          <div style="font-size:0.82rem; font-weight:800; letter-spacing:1px;">${zone.stage}</div>
+          <h2 style="font-size:1.75rem; margin:4px 0;">${zone.title}</h2>
+          <p style="opacity:0.95; font-size:0.98rem;">${zone.subtitle}</p>
+        </div>
+
+        ${zone.html}
+
+        <div style="text-align:center; margin:20px 0;">
+          <button type="button" class="btn-arcade ${isCompleted ? 'btn-secondary' : 'btn-green'}" onclick="completeZone(${zoneId})">
+            ${isCompleted ? '✅ Zona Ini Sudah Diselesaikan (Achievement Diraih)' : '🏅 Selesai Belajar & Klaim Achievement Zona'}
+          </button>
+        </div>
+
+        <div class="zone-nav-footer">
+          ${prevBtn}
+          <button type="button" class="btn-arcade btn-gold" onclick="backToZoneMap()">🗺️ Kembali ke Menu Materi</button>
+          ${nextBtn}
+        </div>
+      `;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function backToZoneMap() {
+      document.getElementById('zoneMapView').style.display = 'block';
+      document.getElementById('zoneDetailView').style.display = 'none';
+    }
+
+    function completeZone(zoneId) {
+      if (!appState.completedZones.includes(zoneId)) {
+        appState.completedZones.push(zoneId);
+        saveState();
+        playRingSound();
+        showInfoModal(
+          '🏅 Achievement Zona Terbuka!',
+          `Selamat! Kamu telah menuntaskan <strong>${ZONES_DATA[zoneId].title}</strong> dan membuka lencana Chaos Emerald untuk zona ini.`
+        );
+        openZone(zoneId);
+      }
+    }
+
+    /* ========================================================================
+       F. RENDER 5 CONTOH SOAL TERSTRUKTUR
+       ======================================================================== */
+    function renderExamples() {
+      const container = document.getElementById('examplesContainer');
+      container.innerHTML = EXAMPLES_DATA.map((ex, idx) => `
+        <div class="example-card">
+          <span class="example-tag">${ex.category}</span>
+          <p style="font-weight:700; font-size:1rem; line-height:1.6; color:#0F172A; margin-bottom:12px;">
+            ${ex.question}
+          </p>
+          <button type="button" class="btn-arcade btn-primary" style="padding:8px 16px; font-size:0.9rem;" onclick="toggleExampleSolution(${idx})">
+            🔍 Buka / Tutup Pembahasan
+          </button>
+          <div id="exampleSol-${idx}" class="solution-panel">
+            <div class="step-row">
+              <span class="step-label">📌 Diketahui:</span>
+              <div>${ex.diketahui}</div>
+            </div>
+            <div class="step-row">
+              <span class="step-label">❓ Ditanya:</span>
+              <div>${ex.ditanya}</div>
+            </div>
+            <div class="step-row">
+              <span class="step-label">⚙️ Penyelesaian:</span>
+              <div>${ex.penyelesaian}</div>
+            </div>
+            <div class="step-row">
+              <span class="step-label">✅ Kesimpulan:</span>
+              <div style="font-weight:700; color:#14532D;">${ex.kesimpulan}</div>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleExampleSolution(idx) {
+      playDashSound();
+      const el = document.getElementById('exampleSol-' + idx);
+      el.classList.toggle('open');
+    }
+
+    /* ========================================================================
+       G. LOGIKA LATIHAN PILIHAN GANDA (10 SOAL)
+       ======================================================================== */
+    function renderQuiz() {
+      const idx = appState.currentQuizIdx;
+      const q = QUIZ_QUESTIONS[idx];
+      const letters = ['A', 'B', 'C', 'D', 'E'];
+
+      document.getElementById('quizQuestionIndicator').textContent = `Soal ${idx + 1} dari ${QUIZ_QUESTIONS.length}`;
+      document.getElementById('quizTopicBadge').textContent = `Topik: ${q.topic}`;
+
+      // Hitung statistik PG
+      let correctCnt = 0;
+      let pgRings = 0;
+      QUIZ_QUESTIONS.forEach((item, i) => {
+        if (appState.quizChecked[i] && appState.quizAnswers[i] === item.correctIndex) {
+          correctCnt++;
+        }
+        if (appState.quizRingAwarded[i]) {
+          pgRings += 10;
+        }
+      });
+      document.getElementById('quizCorrectCount').textContent = correctCnt;
+      document.getElementById('quizRingsEarned').textContent = pgRings;
+
+      // Render dots navigasi
+      const dotsHtml = QUIZ_QUESTIONS.map((_, i) => {
+        let cls = 'quiz-dot';
+        if (i === idx) cls += ' current';
+        else if (appState.quizChecked[i]) {
+          cls += (appState.quizAnswers[i] === QUIZ_QUESTIONS[i].correctIndex) ? ' answered-correct' : ' answered-wrong';
+        }
+        return `<button type="button" class="${cls}" onclick="jumpToQuiz(${i})">${i + 1}</button>`;
+      }).join('');
+      document.getElementById('quizDotsNav').innerHTML = dotsHtml;
+
+      // Render teks soal & opsi
+      document.getElementById('quizQuestionText').innerHTML = `${idx + 1}. ${q.question}`;
+
+      const selectedOpt = appState.quizAnswers[idx];
+      const isChecked = appState.quizChecked[idx];
+
+      document.getElementById('quizOptionsList').innerHTML = q.options.map((optText, optIdx) => {
+        let btnCls = 'option-btn';
+        if (isChecked) {
+          if (optIdx === q.correctIndex) btnCls += ' correct';
+          else if (optIdx === selectedOpt) btnCls += ' wrong';
+        } else if (optIdx === selectedOpt) {
+          btnCls += ' selected';
+        }
+
+        return `
+          <button type="button" class="${btnCls}" ${isChecked ? 'disabled' : ''} onclick="selectQuizOption(${optIdx})">
+            <span class="option-letter">${letters[optIdx]}</span>
+            <span>${optText}</span>
+          </button>
+        `;
+      }).join('');
+
+      // Atur tombol navigasi & periksa
+      document.getElementById('btnPrevQuiz').disabled = (idx === 0);
+      document.getElementById('btnCheckQuiz').disabled = isChecked;
+      document.getElementById('btnNextQuiz').textContent = (idx === QUIZ_QUESTIONS.length - 1) ? '🏁 Lihat Rekap Latihan' : 'Soal Berikutnya ➡️';
+
+      // Tampilkan feedback jika sudah diperiksa
+      const fbBox = document.getElementById('quizFeedbackBox');
+      if (isChecked) {
+        const isRight = (selectedOpt === q.correctIndex);
+        fbBox.className = `feedback-box show ${isRight ? 'is-correct' : 'is-wrong'}`;
+        fbBox.innerHTML = `
+          <div style="font-family:'Fredoka'; font-size:1.15rem; margin-bottom:6px;">
+            ${isRight ? '🎉 Jawaban Benar! (+10 Golden Rings)' : `❌ Jawaban Kurang Tepat! Kunci Jawaban: ${letters[q.correctIndex]}`}
+          </div>
+          <div style="line-height:1.6;"><strong>Pembahasan:</strong> ${q.explanation}</div>
+        `;
+      } else {
+        fbBox.className = 'feedback-box';
+        fbBox.innerHTML = '';
+      }
+    }
+
+    function selectQuizOption(optIdx) {
+      const idx = appState.currentQuizIdx;
+      if (appState.quizChecked[idx]) return;
+      appState.quizAnswers[idx] = optIdx;
+      saveState();
+      renderQuiz();
+    }
+
+    function checkQuizAnswer() {
+      const idx = appState.currentQuizIdx;
+      const selected = appState.quizAnswers[idx];
+      if (selected === null || selected === undefined) {
+        showInfoModal('Pilih Jawaban Dulu', 'Silakan pilih salah satu opsi jawaban (A, B, C, D, atau E) sebelum menekan tombol <strong>Periksa Jawaban</strong>.');
+        return;
+      }
+
+      appState.quizChecked[idx] = true;
+      const isRight = (selected === QUIZ_QUESTIONS[idx].correctIndex);
+
+      if (isRight) {
+        if (!appState.quizRingAwarded[idx]) {
+          appState.quizRingAwarded[idx] = true;
+          awardRings(10, `Soal PG #${idx + 1}`);
+        } else {
+          playRingSound();
+        }
+      } else {
+        playWrongSound();
+      }
+
+      saveState();
+      renderQuiz();
+    }
+
+    function changeQuizQuestion(delta) {
+      const nextIdx = appState.currentQuizIdx + delta;
+      if (nextIdx >= 0 && nextIdx < QUIZ_QUESTIONS.length) {
+        appState.currentQuizIdx = nextIdx;
+        document.getElementById('quizSummaryArea').style.display = 'none';
+        saveState();
+        renderQuiz();
+      } else if (nextIdx >= QUIZ_QUESTIONS.length) {
+        showQuizSummary();
+      }
+    }
+
+    function jumpToQuiz(targetIdx) {
+      appState.currentQuizIdx = targetIdx;
+      document.getElementById('quizSummaryArea').style.display = 'none';
+      saveState();
+      renderQuiz();
+    }
+
+    function showQuizSummary() {
+      let correctCnt = 0;
+      QUIZ_QUESTIONS.forEach((q, i) => {
+        if (appState.quizChecked[i] && appState.quizAnswers[i] === q.correctIndex) correctCnt++;
+      });
+      const pgScore = correctCnt * 10;
+      document.getElementById('quizSummaryText').innerHTML = `
+        Kamu berhasil menjawab benar <strong>${correctCnt} dari 10 soal</strong> dengan Nilai Pilihan Ganda <strong>${pgScore} / 100</strong> dan mengumpulkan <strong>${pgScore} Golden Rings</strong>!
+      `;
+      document.getElementById('quizSummaryArea').style.display = 'block';
+      document.getElementById('quizSummaryArea').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function reviewQuizFromStart() {
+      appState.currentQuizIdx = 0;
+      document.getElementById('quizSummaryArea').style.display = 'none';
+      renderQuiz();
+    }
+
+    /* ========================================================================
+       H. LOGIKA BOSS BATTLE (3 SOAL ESSAY VS DR. EGGMAN)
+       ======================================================================== */
+    function renderBossBattle() {
+      const container = document.getElementById('essayContainer');
+      container.innerHTML = BOSS_ESSAYS.map((item, idx) => {
+        const savedAns = appState.essayAnswers[idx] || '';
+        const isSub = appState.essaySubmitted[idx];
+        const score = appState.essayScores[idx] || 0;
+
+        return `
+          <div class="essay-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+              <span class="section-badge" style="margin-bottom:0;">${item.title}</span>
+              <span style="font-family:'JetBrains Mono'; font-weight:700; color:#B91C1C;">Skor: ${score} / ${item.maxScore}</span>
+            </div>
+            <p style="font-weight:600; line-height:1.65; color:#0F172A;">${item.question}</p>
+
+            <textarea id="essayInput-${idx}" class="essay-textarea" placeholder="Ketik langkah penyelesaian lengkap (Diketahui, Rumus, Perhitungan, dan Kesimpulan)...">${escapeHtml(savedAns)}</textarea>
+
+            <div style="margin-top:12px; display:flex; flex-wrap:wrap; gap:10px;">
+              <button type="button" class="btn-arcade btn-red" onclick="submitEssay(${idx})">
+                💥 Serang & Periksa Jawaban
+              </button>
+            </div>
+
+            <div id="essayResult-${idx}" class="essay-result-box ${isSub ? 'show' : ''}">
+              ${isSub ? buildEssayFeedbackHtml(idx, score) : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      updateBossHP();
+    }
+
+    function submitEssay(idx) {
+      const inputEl = document.getElementById('essayInput-' + idx);
+      const rawText = inputEl.value.trim();
+
+      if (rawText.length < 5) {
+        showInfoModal('Jawaban Terlalu Singkat', 'Tuliskan langkah perhitungan atau jawabanmu terlebih dahulu sebelum menyerang Dr. Eggman!');
+        return;
+      }
+
+      const item = BOSS_ESSAYS[idx];
+      const normalized = rawText.toLowerCase().replace(/\s+/g, ' ');
+
+      // Evaluasi berbasis rubrik pencocokan kata kunci
+      let earned = 0;
+      const matchedLabels = [];
+      item.keywords.forEach(kw => {
+        const isMatched = kw.words.some(w => normalized.includes(w.toLowerCase()));
+        if (isMatched) {
+          earned += kw.points;
+          matchedLabels.push(`✅ ${kw.label} (+${kw.points} poin)`);
+        } else {
+          matchedLabels.push(`⚪ ${kw.label} (0/${kw.points} poin)`);
+        }
+      });
+
+      // Berikan minimal 5 poin usaha jika sudah menulis panjang namun format angka berbeda
+      if (earned === 0 && rawText.length >= 25) {
+        earned = 5;
+      }
+      if (earned > item.maxScore) earned = item.maxScore;
+
+      appState.essayAnswers[idx] = rawText;
+      appState.essayScores[idx] = earned;
+      appState.essaySubmitted[idx] = true;
+      saveState();
+
+      if (earned >= item.maxScore * 0.6) {
+        playRingSound();
+      } else {
+        playDashSound();
+      }
+
+      renderBossBattle();
+    }
+
+    function buildEssayFeedbackHtml(idx, score) {
+      const item = BOSS_ESSAYS[idx];
+      const rawText = (appState.essayAnswers[idx] || '').toLowerCase();
+      const rubricRows = item.keywords.map(kw => {
+        const hit = kw.words.some(w => rawText.includes(w.toLowerCase()));
+        return `<li style="color:${hit ? '#15803D' : '#64748B'};">${hit ? '✅' : '▫️'} ${kw.label}: <strong>${hit ? kw.points : 0}/${kw.points} poin</strong></li>`;
+      }).join('');
+
+      return `
+        <div style="font-family:'Fredoka'; font-size:1.1rem; color:#92400E; margin-bottom:6px;">
+          ⚔️ Hasil Serangan: Skor Perkiraan = ${score} / ${item.maxScore} Poin
+        </div>
+        <div style="font-size:0.86rem; margin-bottom:10px;">
+          <strong>Rincian Rubrik Otomatis (Perkiraan):</strong>
+          <ul style="padding-left:18px; margin-top:4px;">${rubricRows}</ul>
+        </div>
+        <div style="background:#FFFFFF; border:1.5px solid #FCD34D; border-radius:10px; padding:12px; font-size:0.92rem; line-height:1.6;">
+          <strong style="color:#0033AA;">📘 Pembahasan & Jawaban Ideal:</strong><br>
+          ${item.idealAnswer}
+        </div>
+      `;
+    }
+
+    function updateBossHP() {
+      const totalEssay = appState.essayScores.reduce((a, b) => a + b, 0);
+      const remainingHP = Math.max(0, 100 - totalEssay);
+      document.getElementById('totalEssayScoreDisplay').textContent = totalEssay;
+      document.getElementById('bossHpText').textContent = remainingHP;
+      document.getElementById('bossHpFill').style.width = remainingHP + '%';
+    }
+
+    /* ========================================================================
+       I. LOGIKA REFLEKSI PEMBELAJARAN
+       ======================================================================== */
+    function renderReflection() {
+      const container = document.getElementById('reflectionQuestionsContainer');
+      container.innerHTML = REFLECTION_QUESTIONS.map((qText, idx) => {
+        const currentVal = appState.reflectionRatings[idx];
+        return `
+          <div class="refleksi-item">
+            <div style="font-weight:700; color:#0F172A;">${qText}</div>
+            <div class="eval-pills">
+              <button type="button" class="eval-pill ${currentVal === 'Sangat Paham' ? 'active-paham' : ''}" onclick="setReflectionRating(${idx}, 'Sangat Paham')">🌟 Sangat Paham</button>
+              <button type="button" class="eval-pill ${currentVal === 'Cukup Paham' ? 'active-cukup' : ''}" onclick="setReflectionRating(${idx}, 'Cukup Paham')">👍 Cukup Paham</button>
+              <button type="button" class="eval-pill ${currentVal === 'Perlu Belajar Lagi' ? 'active-kurang' : ''}" onclick="setReflectionRating(${idx}, 'Perlu Belajar Lagi')">📖 Perlu Belajar Lagi</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('reflectionFreeText').value = appState.reflectionText || '';
+    }
+
+    function setReflectionRating(idx, label) {
+      playDashSound();
+      appState.reflectionRatings[idx] = label;
+      saveState();
+      renderReflection();
+    }
+
+    function saveReflection() {
+      appState.reflectionText = document.getElementById('reflectionFreeText').value.trim();
+      appState.reflectionSaved = true;
+      saveState();
+      playRingSound();
+      showInfoModal('Refleksi Tersimpan!', 'Terima kasih telah mengisi refleksi pembelajaran. Sekarang kamu dapat melihat rapor lengkap di menu <strong>HASIL</strong>!');
+    }
+
+    /* ========================================================================
+       J. HALAMAN HASIL PEMBELAJARAN & PERAYAAN KEMENANGAN
+       ======================================================================== */
+    function renderResultsPage() {
+      document.getElementById('resStudentName').textContent = appState.studentName || 'Pemain Sonic';
+
+      let pgCorrect = 0;
+      let pgWrong = 0;
+      QUIZ_QUESTIONS.forEach((q, i) => {
+        if (appState.quizChecked[i]) {
+          if (appState.quizAnswers[i] === q.correctIndex) pgCorrect++;
+          else pgWrong++;
+        }
+      });
+
+      const pgScore = pgCorrect * 10; // Maks 100
+      const essayScore = appState.essayScores.reduce((a, b) => a + b, 0); // Maks 100
+      const finalGrade = Number(((0.6 * pgScore) + (0.4 * essayScore)).toFixed(1));
+
+      // Progres Belajar
+      const zPct = (appState.completedZones.length / 4) * 20;
+      const pgDone = appState.quizChecked.filter(Boolean).length;
+      const pgPct = (pgDone / 10) * 50;
+      const esDone = appState.essaySubmitted.filter(Boolean).length;
+      const esPct = (esDone / 3) * 20;
+      const refPct = appState.reflectionSaved ? 10 : 0;
+      const totalPct = Math.round(zPct + pgPct + esPct + refPct);
+
+      document.getElementById('resPgCorrect').textContent = pgCorrect;
+      document.getElementById('resPgWrong').textContent = pgWrong;
+      document.getElementById('resPgScore').textContent = pgScore;
+      document.getElementById('resEssayScore').textContent = essayScore;
+      document.getElementById('resTotalRings').textContent = appState.rings;
+      document.getElementById('resProgressPct').textContent = totalPct + '%';
+
+      document.getElementById('resFormulaBreakdown').textContent =
+        `(60% × ${pgScore}) + (40% × ${essayScore}) = ${(0.6 * pgScore).toFixed(1)} + ${(0.4 * essayScore).toFixed(1)} = ${finalGrade}`;
+      document.getElementById('resFinalGrade').textContent = finalGrade;
+
+      // Status & Pesan Motivasi
+      const statusEl = document.getElementById('resCompletionStatus');
+      if (totalPct === 100) {
+        statusEl.textContent = '🏆 TUNTAS 100% • MASTER OF PROBABILITY';
+        statusEl.style.color = '#15803D';
+      } else {
+        statusEl.textContent = `⏳ Progres ${totalPct}% (Selesaikan semua aktivitas untuk 100%)`;
+        statusEl.style.color = '#B45309';
+      }
+
+      let msg = '';
+      if (finalGrade >= 85) {
+        msg = '🌟 LUAR BIASA! Kecepatan dan ketepatanmu setara Super Sonic! Kamu telah menguasai konsep Peluang SMA dengan sangat gemilang dan mengalahkan Dr. Eggman telak!';
+      } else if (finalGrade >= 70) {
+        msg = '⚡ HEBAT! Kamu berhasil melewati rintangan peluang dengan baik. Terus pertahankan ketelitianmu pada kejadian bersyarat dan aturan perkalian!';
+      } else if (finalGrade >= 50) {
+        msg = '💪 TERUS BERJUANG! Kamu sudah memahami dasar peluang. Coba kunjungi kembali Zona Chemical Plant dan Stardust Speedway untuk memperkuat rumusmu!';
+      } else {
+        msg = '🚀 AYO MULAI PETUALANGANMU! Pelajari 4 Zona Materi secara berurutan, pahami contoh soal, lalu kumpulkan Golden Rings di Latihan PG dan Boss Battle!';
+      }
+      document.getElementById('resMotivationMsg').textContent = msg;
+
+      // Daftar Achievement
+      const badges = [
+        { unlocked: appState.completedZones.includes(1), label: '💚 Penjelajah Green Hill Zone' },
+        { unlocked: appState.completedZones.includes(2), label: '💙 Ahli Chemical Plant Zone' },
+        { unlocked: appState.completedZones.includes(3), label: '💜 Pembalap Stardust Speedway' },
+        { unlocked: appState.completedZones.includes(4), label: '💛 Penakluk Mystic Cave' },
+        { unlocked: pgCorrect >= 8, label: '🪙 Kolektor Golden Rings (≥80 PG)' },
+        { unlocked: essayScore >= 70, label: '🤖 Penumbang Dr. Eggman (≥70 Essay)' },
+        { unlocked: totalPct === 100, label: '👑 Chaos Emerald Master (100% Tuntas)' }
+      ];
+
+      document.getElementById('resAchievementsList').innerHTML = badges.map(b => `
+        <span class="badge-item ${b.unlocked ? 'unlocked' : 'locked'}">
+          ${b.unlocked ? b.label : '🔒 ' + b.label.replace(/^[^\s]+\s/, '')}
+        </span>
+      `).join('');
+
+      if (totalPct === 100 || finalGrade >= 80) {
+        triggerVictoryCelebration();
+      }
+    }
+
+    /* Animasi Confetti & Golden Rings Kemenangan */
+    function triggerVictoryCelebration() {
+      playRingSound();
+      const canvas = document.getElementById('victoryCanvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const particles = Array.from({ length: 75 }, () => ({
+        x: Math.random() * canvas.width,
+        y: -20 - Math.random() * 200,
+        r: 6 + Math.random() * 7,
+        vx: (Math.random() - 0.5) * 4,
+        vy: 3 + Math.random() * 4.5,
+        color: ['#FFD700', '#0055FF', '#E60012', '#22C55E', '#38BDF8'][Math.floor(Math.random() * 5)],
+        isRing: Math.random() > 0.45
+      }));
+
+      let frames = 0;
+      function animateConfetti() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          if (p.isRing) {
+            ctx.strokeStyle = '#FFD700';
+            ctx.lineWidth = 3;
+            ctx.stroke();
+          } else {
+            ctx.fillStyle = p.color;
+            ctx.fill();
+          }
+        });
+        frames++;
+        if (frames < 150) {
+          requestAnimationFrame(animateConfetti);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+      animateConfetti();
+    }
+
+    /* ========================================================================
+       K. MODAL KONFIRMASI & RESET PEMBELAJARAN
+       ======================================================================== */
+    function showInfoModal(title, htmlMessage) {
+      document.getElementById('modalIcon').textContent = '🦔';
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalMessage').innerHTML = htmlMessage;
+      document.getElementById('modalActions').innerHTML = `
+        <button type="button" class="btn-arcade btn-primary" onclick="closeModal()">Siap, Mengerti!</button>
+      `;
+      document.getElementById('customModal').classList.add('open');
+    }
+
+    function openResetModal() {
+      document.getElementById('modalIcon').textContent = '⚠️';
+      document.getElementById('modalTitle').textContent = 'Ulangi Seluruh Pembelajaran?';
+      document.getElementById('modalMessage').innerHTML =
+        'Apakah kamu yakin ingin menghapus seluruh progres zona, Golden Rings, skor Pilihan Ganda, skor Boss Battle, dan refleksi untuk mengulang dari awal?';
+      document.getElementById('modalActions').innerHTML = `
+        <button type="button" class="btn-arcade btn-secondary" onclick="closeModal()">Batal</button>
+        <button type="button" class="btn-arcade btn-red" onclick="confirmResetAll()">Ya, Reset Semua</button>
+      `;
+      document.getElementById('customModal').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('customModal').classList.remove('open');
+    }
+
+    function confirmResetAll() {
+      localStorage.removeItem(STORAGE_KEY);
+      appState = JSON.parse(JSON.stringify(defaultState));
+      document.getElementById('inputStudentName').value = '';
+      closeModal();
+      saveState();
+      renderExamples();
+      renderQuiz();
+      renderBossBattle();
+      renderReflection();
+      navigateTo('home');
+      showInfoModal('Progres Direset!', 'Seluruh data pembelajaran telah dikembalikan ke awal. Selamat memulai petualangan baru!');
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    /* ========================================================================
+       L. INISIALISASI APLIKASI SAAT HALAMAN DIMUAT
+       ======================================================================== */
+    window.addEventListener('DOMContentLoaded', () => {
+      if (appState.studentName && appState.studentName !== 'Pemain Sonic') {
+        document.getElementById('inputStudentName').value = appState.studentName;
+      }
+      updateHUD();
+      renderExamples();
+      renderQuiz();
+      renderBossBattle();
+      renderReflection();
+    });
+  </script>
+</body>
+</html>
